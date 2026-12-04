@@ -1,0 +1,129 @@
+/* Contact Messages Inbox */
+
+.mc-inbox-grid {
+  display: grid;
+  grid-template-columns: minmax(280px, 360px) minmax(0, 1fr);
+  gap: 14px;
+  min-height: 520px;
+}
+
+.mc-inbox-list {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: 14px;
+}
+
+.mc-inbox-row {
+  display: grid;
+  gap: 5px;
+  width: 100%;
+  padding: 13px;
+  border: 1px solid var(--mc-line);
+  border-radius: 14px;
+  background: #ffffff05;
+  color: var(--mc-text);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.mc-inbox-row:hover {
+  border-color: var(--mc-line-strong);
+  background: #ffffff0a;
+}
+
+.mc-inbox-row.active {
+  border-color: #dfff4f59;
+  background: #dfff4f0f;
+}
+
+.mc-inbox-row-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.mc-inbox-row-top b {
+  font-size: 13px;
+}
+
+.mc-inbox-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--mc-lime);
+  box-shadow: 0 0 0 4px #dfff4f1c;
+}
+
+.mc-inbox-row span {
+  color: #cbd2cc;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.mc-inbox-row small {
+  color: var(--mc-muted);
+  font-family: var(--font-mono), monospace;
+  font-size: 10px;
+}
+
+.mc-inbox-detail {
+  display: grid;
+  align-content: start;
+  gap: 18px;
+  padding: 24px;
+}
+
+.mc-inbox-detail-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--mc-line);
+}
+
+.mc-inbox-detail-head h2 {
+  margin: 4px 0 0;
+  font-size: 24px;
+  letter-spacing: -0.03em;
+}
+
+.mc-inbox-detail-head p {
+  margin: 6px 0 0;
+  color: var(--mc-muted);
+  font-size: 12px;
+}
+
+.mc-inbox-detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mc-inbox-body {
+  margin: 0;
+  color: #e4eae4;
+  font-size: 14px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+.mc-inbox-empty {
+  display: grid;
+  min-height: 240px;
+  place-items: center;
+  padding: 24px;
+  color: var(--mc-muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+@media (max-width: 860px) {
+  .mc-inbox-grid {
+    grid-template-columns: 1fr;
+  }
+}

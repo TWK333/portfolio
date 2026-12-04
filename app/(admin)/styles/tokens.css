@@ -1,0 +1,39 @@
+/* Portfolio OS — Shared Admin design tokens & typography bindings */
+
+:root {
+  --mc-bg: #080a0b;
+  --mc-panel: #0e1113;
+  --mc-panel-2: #121619;
+  --mc-text: #f4f7f1;
+  --mc-muted: #8d9690;
+  --mc-line: #ffffff17;
+  --mc-line-strong: #ffffff29;
+  --mc-lime: #dfff4f;
+  --mc-cyan: #62e7ff;
+  --mc-orange: #ff9f5b;
+  --mc-danger: #ff7a7a;
+}
+
+.mc-shell,
+.mc-login {
+  color: var(--mc-text);
+  background: var(--mc-bg);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  color-scheme: dark;
+}
+
+.mc-shell h1,
+.mc-shell h2,
+.mc-login h1 {
+  font-family: var(--font-display), var(--font-sans), ui-sans-serif, sans-serif;
+}
+
+.mc-eyebrow,
+.mc-brand small,
+.mc-palette kbd,
+.mc-notice code,
+.mc-field > span,
+.mc-login-intro p,
+.mc-login-footer {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+}

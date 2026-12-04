@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Wai Kit Tang — Portfolio
 
-## Getting Started
+Personal portfolio for Wai Kit Tang, a frontend developer with full-stack
+experience across web, mobile, APIs, and production systems.
 
-First, run the development server:
+## Stack
+
+- Next.js 16 App Router
+- React 19
+- TypeScript
+- Tailwind CSS 4
+- MongoDB / GridFS
+- `next-themes`
+- pnpm
+
+Node.js 22.13+ is required by the pinned pnpm toolchain.
+
+## Development
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+nvm use        # switch to Node 22 from .nvmrc
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Admin and database setup:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+cp .env.example .env.local
+pnpm admin:hash
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Then configure the printed password hash, `ADMIN_USERNAME`,
+`AUTH_JWT_SECRET`, and `MONGODB_URI` in `.env.local`. The protected management
+system is available at `/admin`.
 
-## Learn More
+Quality checks:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+pnpm lint
+pnpm typecheck
+pnpm build
+pnpm test
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```text
+app/                  Public/admin routes and REST endpoints
+components/           Portfolio, analytics, admin, and shared UI
+data/                 Verified bootstrap content
+docs/                 Specifications, decisions, and implementation notes
+lib/                  Auth, analytics, CMS, media, database, and settings
+tests/                Security and data-validation tests
+```
 
-## Deploy on Vercel
+## Content policy
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Public claims are maintained in `data/` and must be safe to publish.
+Confidential client or employer details belong outside this repository.
