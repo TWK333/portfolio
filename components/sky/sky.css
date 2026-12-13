@@ -1,0 +1,1932 @@
+html:has(.sky-portfolio) {
+  scroll-padding-top: 0;
+  background: white;
+  color-scheme: light;
+}
+body:has(.sky-portfolio) {
+  background: white;
+  overflow-x: clip;
+}
+body:has(.sky-portfolio)::before {
+  display: none;
+}
+.sky-portfolio {
+  line-height: normal;
+  color-scheme: light;
+  overflow-wrap: anywhere;
+}
+.sky-portfolio :is(h1, h2, h3, h4) {
+  text-wrap: wrap;
+}
+.sky-portfolio dialog {
+  margin: auto;
+}
+.sky-portfolio .still {
+  max-width: none;
+}
+.sky-portfolio .hero h1 {
+  overflow-wrap: normal;
+}
+.sky-portfolio .role {
+  overflow-wrap: normal;
+}
+.sky-portfolio {
+  --blue: #103ffd;
+  --ink: #082e9c;
+  --ice: #e6f3ff;
+  --sun: #ffdc27;
+  --gutter: clamp(22px, 4.3vw, 96px);
+  --sky: url("/sky/clouds.webp");
+}
+.sky-portfolio * {
+  box-sizing: border-box;
+}
+html:has(.sky-portfolio) {
+  scroll-behavior: smooth;
+}
+.sky-portfolio,
+.sky-portfolio h1,
+.sky-portfolio h2,
+.sky-portfolio h3,
+.sky-portfolio p,
+.sky-portfolio figure {
+  margin: 0;
+}
+.sky-portfolio {
+  font-family: var(--font-sans), Arial, sans-serif;
+  color: var(--ink);
+  background: white;
+  -webkit-font-smoothing: antialiased;
+}
+.sky-portfolio a,
+.sky-portfolio button {
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.sky-portfolio button {
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+}
+.sky-portfolio :focus-visible {
+  outline: 3px dashed currentColor;
+  outline-offset: 6px;
+}
+.sky-portfolio ::selection {
+  color: var(--ink);
+  background: var(--sun);
+}
+.sky-portfolio svg {
+  display: block;
+  flex: none;
+}
+.sky-portfolio .hero {
+  height: 100vh;
+  height: 100svh;
+  min-height: 620px;
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  color: white;
+  --height: max(620px, 100svh);
+  --size: min(73vw, max(630px, 109svh));
+  --mid: 57.4%;
+}
+.sky-portfolio .sky {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    linear-gradient(0deg, #fff 0%, #ffffffd9 5%, #ffffff00 23%),
+    var(--sky) center center/100% 100% no-repeat,
+    #1258ff;
+  transform-origin: bottom;
+}
+.sky-portfolio header,
+.sky-portfolio .hero-bottom,
+.sky-portfolio .links,
+.sky-portfolio .pill,
+.sky-portfolio .location,
+.sky-portfolio .brand,
+.sky-portfolio .scroll,
+.sky-portfolio .row {
+  display: flex;
+  align-items: center;
+}
+.sky-portfolio header,
+.sky-portfolio .hero-bottom {
+  justify-content: space-between;
+  position: absolute;
+  z-index: 4;
+  left: var(--gutter);
+  right: var(--gutter);
+}
+.sky-portfolio header {
+  top: clamp(20px, 3.9vh, 55px);
+}
+.sky-portfolio .brand {
+  width: 96px;
+  height: 42px;
+  transition: transform 0.3s;
+}
+.sky-portfolio .brand:hover {
+  transform: rotate(-6deg);
+}
+.sky-portfolio .links,
+.sky-portfolio .scroll {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.sky-portfolio .links {
+  gap: clamp(25px, 3.5vw, 72px);
+  font-size: clamp(16px, 1.24vw, 23px);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+.sky-portfolio .links a {
+  position: relative;
+  padding: 10px 0;
+}
+.sky-portfolio .links a:after {
+  content: "";
+  position: absolute;
+  bottom: 5px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transition: transform 0.28s;
+}
+.sky-portfolio .links a:hover:after {
+  transform: scaleX(1);
+}
+.sky-portfolio .pill {
+  border-radius: 50px;
+  gap: 12px;
+  padding: 13px 22px;
+  background: white;
+  color: var(--blue);
+  letter-spacing: -0.035em;
+  font-weight: 650;
+  line-height: 1.2;
+  transition:
+    background 0.28s,
+    transform 0.28s;
+}
+.sky-portfolio .pill:hover,
+.sky-portfolio .action:hover {
+  background: var(--sun);
+  transform: rotate(-3deg);
+}
+.sky-portfolio h1,
+.sky-portfolio h2,
+.sky-portfolio h3,
+.sky-portfolio .display {
+  font-family: var(--font-display), Arial, sans-serif;
+  font-weight: 800;
+}
+.sky-portfolio h1 {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: calc(var(--height) * 0.145);
+  font-size: min(16.3vw, 27svh);
+  letter-spacing: -0.062em;
+  word-spacing: 0.025em;
+  line-height: 0.95;
+  white-space: nowrap;
+  width: max-content;
+  padding-right: 0.08em;
+  animation: sky-arrive 0.9s cubic-bezier(0.18, 0.84, 0.27, 1);
+}
+@keyframes sky-arrive {
+  from {
+    opacity: 0;
+    translate: 0 28px;
+  }
+}
+.sky-portfolio .stage {
+  position: absolute;
+  top: var(--mid);
+  left: 50%;
+  width: calc(var(--size) * 1.22);
+  height: calc(var(--size) * 0.63);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.sky-portfolio #machine,
+.sky-portfolio .still {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  object-fit: contain;
+}
+.sky-portfolio #machine,
+.sky-portfolio .stage.live .still,
+.sky-portfolio #spin,
+.sky-portfolio .hint {
+  display: none;
+}
+.sky-portfolio .stage.live #machine,
+.sky-portfolio .stage.live #spin,
+.sky-portfolio .stage.live .hint {
+  display: block;
+}
+.sky-portfolio #spin {
+  position: absolute;
+  top: 14%;
+  left: 29%;
+  width: 41%;
+  height: 77%;
+  border-radius: 35%;
+  cursor: grab;
+  touch-action: pan-y;
+  pointer-events: auto;
+}
+.sky-portfolio #spin:active {
+  cursor: grabbing;
+}
+.sky-portfolio .mobile-arrow {
+  display: none;
+}
+.sky-portfolio .hint {
+  position: absolute;
+  top: 45%;
+  right: 71%;
+  width: clamp(106px, 13%, 215px);
+  transform: rotate(-9deg);
+  pointer-events: none;
+  filter: drop-shadow(0 2px 2px #1469de38);
+}
+.sky-portfolio .star {
+  position: absolute;
+  animation: sky-shine 3s infinite ease-in-out;
+  filter: drop-shadow(0 2px 5px #1866e22b);
+}
+.sky-portfolio .s1 {
+  width: 5.4%;
+  top: 24%;
+  left: 23%;
+  rotate: -12deg;
+}
+.sky-portfolio .s2 {
+  width: 2.3%;
+  top: 28.5%;
+  left: 28.7%;
+  animation-delay: -2s;
+}
+.sky-portfolio .s3 {
+  width: 4.3%;
+  top: 34%;
+  left: 73%;
+  rotate: 12deg;
+  animation-delay: -1s;
+}
+.sky-portfolio .s4 {
+  width: 2.8%;
+  top: 75%;
+  left: 30%;
+  animation-delay: -1.7s;
+}
+@keyframes sky-shine {
+  0%,
+  100% {
+    scale: 0.87;
+  }
+  50% {
+    scale: 1.06;
+  }
+}
+.sky-portfolio .hero-bottom {
+  bottom: clamp(32px, 5.6vh, 98px);
+  color: var(--ink);
+  letter-spacing: -0.055em;
+  line-height: 1.09;
+  font-size: clamp(22px, 2.04vw, 38px);
+  font-weight: 600;
+}
+.sky-portfolio .role strong {
+  font-weight: 700;
+  color: var(--blue);
+}
+.sky-portfolio .location {
+  gap: 14px;
+  font-size: clamp(16px, 1.36vw, 24px);
+  line-height: 1.26;
+  letter-spacing: -0.035em;
+}
+.sky-portfolio .location time {
+  font-size: 0.85em;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+.sky-portfolio .location svg {
+  width: 2.17em;
+  transform: rotate(-19deg);
+}
+.sky-portfolio .scroll {
+  flex-direction: column;
+  gap: 10px;
+  bottom: 0;
+  font-size: 14px;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+.sky-portfolio .scroll i,
+.sky-portfolio .round {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 100%;
+  background: var(--blue);
+  color: white;
+  transition:
+    transform 0.27s,
+    background 0.27s,
+    color 0.27s;
+}
+.sky-portfolio .scroll:hover i,
+.sky-portfolio .round:hover {
+  background: var(--sun);
+  color: var(--ink);
+  transform: translateY(4px);
+}
+@media (min-aspect-ratio: 2/1) {
+  .sky-portfolio h1 {
+    font-size: min(16vw, max(140px, 27svh));
+  }
+  .sky-portfolio .hero {
+    --mid: 59%;
+  }
+}
+@media (max-aspect-ratio: 6/5) {
+  .sky-portfolio .hero {
+    --size: 95vw;
+    --mid: 54%;
+  }
+  .sky-portfolio h1 {
+    top: 17%;
+  }
+  .sky-portfolio .sky {
+    background-size:
+      100% 100%,
+      126% 100%;
+  }
+}
+@media (max-width: 760px), (max-aspect-ratio: 3/4) {
+  .sky-portfolio .hero {
+    --size: min(138vw, 86svh);
+    --mid: 56%;
+  }
+  .sky-portfolio .brand {
+    width: 72px;
+  }
+  .sky-portfolio .links {
+    gap: 19px;
+    font-size: 15px;
+  }
+  .sky-portfolio .pill {
+    font-size: 14px;
+    padding: 10px 16px;
+    gap: 6px;
+  }
+  .sky-portfolio h1 {
+    top: 18%;
+    font-size: 16.6vw;
+  }
+  .sky-portfolio .hint {
+    right: 70%;
+    width: 12%;
+    top: 34%;
+  }
+  .sky-portfolio .s1 {
+    left: 29%;
+    top: 15%;
+  }
+  .sky-portfolio .s2 {
+    left: 34%;
+    top: 13%;
+  }
+  .sky-portfolio .s3 {
+    left: 69%;
+    top: 35%;
+  }
+  .sky-portfolio .hero-bottom {
+    font-size: 21px;
+  }
+  .sky-portfolio .location {
+    font-size: 16px;
+    gap: 7px;
+  }
+  .sky-portfolio .location svg {
+    width: 1.8em;
+  }
+  .sky-portfolio .scroll span {
+    display: none;
+  }
+}
+@media (max-width: 580px) {
+  .sky-portfolio .hero {
+    --size: min(148vw, 78svh);
+    --mid: 57%;
+  }
+  .sky-portfolio header {
+    top: 19px;
+  }
+  .sky-portfolio .links {
+    gap: 16px;
+    position: static;
+    transform: none;
+    letter-spacing: -0.03em;
+    font-size: 14px;
+  }
+  .sky-portfolio .brand {
+    width: 58px;
+  }
+  .sky-portfolio .pill {
+    font-size: 13px;
+    padding: 9px 12px;
+  }
+  .sky-portfolio .pill svg {
+    width: 14px;
+    height: 14px;
+  }
+  .sky-portfolio .hero-bottom {
+    font-size: clamp(16px, 4vw, 21px);
+    bottom: 5%;
+    line-height: 1.15;
+  }
+  .sky-portfolio .location {
+    text-align: right;
+    font-size: clamp(13px, 3.5vw, 17px);
+  }
+  .sky-portfolio .location svg {
+    display: none;
+  }
+  .sky-portfolio .scroll i {
+    width: 40px;
+    height: 40px;
+  }
+  .sky-portfolio .scroll svg {
+    width: 21px;
+  }
+  .sky-portfolio .role {
+    max-width: 44%;
+    font-size: clamp(14px, 4.24vw, 20px);
+  }
+  .sky-portfolio h1 {
+    font-size: min(27vw, 13svh);
+    line-height: 0.94;
+    top: 12%;
+    text-align: center;
+    word-spacing: 0;
+  }
+  .sky-portfolio h1 span {
+    display: block;
+  }
+  .sky-portfolio .sky {
+    background-size:
+      100% 100%,
+      139% 76%;
+    background-position: bottom;
+    background-color: #063cea;
+    background-image: linear-gradient(
+        0deg,
+        white 0%,
+        #ffffffac 6%,
+        transparent 23%,
+        transparent 54%,
+        #063cea 76%
+      ),
+      var(--sky);
+  }
+  .sky-portfolio .hint {
+    right: 51%;
+    width: 14%;
+    top: 93%;
+    overflow: visible;
+    transform: rotate(-7deg);
+  }
+  .sky-portfolio .hint .desktop-arrow {
+    display: none;
+  }
+  .sky-portfolio .hint .mobile-arrow {
+    display: block;
+  }
+  .sky-portfolio .s1 {
+    top: 32%;
+    left: 26%;
+    width: 4%;
+  }
+  .sky-portfolio .s2 {
+    left: 30%;
+    top: 31%;
+    width: 1.8%;
+  }
+  .sky-portfolio .s3 {
+    left: 70%;
+    top: 30%;
+  }
+  .sky-portfolio .s4 {
+    left: 32%;
+  }
+}
+@media (max-width: 385px) {
+  .sky-portfolio {
+    --gutter: 15px;
+  }
+  .sky-portfolio .brand {
+    width: 48px;
+  }
+  .sky-portfolio .links {
+    gap: 12px;
+    font-size: 13px;
+  }
+  .sky-portfolio .pill {
+    padding: 9px 10px;
+    font-size: 12px;
+  }
+  .sky-portfolio .location {
+    font-size: 12px;
+  }
+  .sky-portfolio .scroll i {
+    width: 34px;
+    height: 34px;
+  }
+}
+.sky-portfolio .chapter {
+  width: min(86%, 1550px);
+  margin-inline: auto;
+  padding-block: clamp(82px, 9vw, 180px);
+}
+.sky-portfolio h2 {
+  font-size: clamp(56px, 9.05vw, 167px);
+  letter-spacing: -0.068em;
+  line-height: 0.94;
+  color: var(--blue);
+}
+.sky-portfolio .work-heading {
+  gap: 2.1vw;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .sky-portfolio .showcase,
+    .sky-portfolio .outro {
+      animation: sky-land both linear;
+      animation-timeline: view();
+      animation-range: entry 0% entry 75%;
+    }
+    @keyframes sky-land {
+      from {
+        opacity: 0.35;
+        translate: 0 3.5rem;
+      }
+      to {
+        opacity: 1;
+        translate: none;
+      }
+    }
+  }
+}
+.sky-portfolio .flower {
+  width: clamp(40px, 7.4vw, 140px);
+  color: #ff611d;
+}
+.sky-portfolio .showcase {
+  margin: clamp(74px, 7vw, 130px) 0 3vw;
+  display: grid;
+  grid-template-columns: 55% 36%;
+  align-items: center;
+  justify-content: space-between;
+}
+.sky-portfolio .stack {
+  width: 94%;
+  margin: auto;
+  aspect-ratio: 1.5;
+  position: relative;
+  isolation: isolate;
+  cursor: zoom-in;
+  touch-action: pan-y;
+  perspective: 1400px;
+  user-select: none;
+}
+.sky-portfolio .print {
+  position: absolute;
+  inset: 0;
+  border-radius: 4%;
+  box-shadow:
+    0 14px 38px #0a38a929,
+    0 1px 3px #16307920;
+  background: white;
+  padding: 1.75%;
+  transition:
+    transform 0.72s cubic-bezier(0.24, 0.84, 0.18, 1),
+    opacity 0.4s;
+  overflow: hidden;
+}
+.sky-portfolio .print img.wardrobe-cover {
+  object-fit: contain;
+  background: #0c3044;
+}
+.sky-portfolio .print img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  border-radius: 3%;
+  pointer-events: none;
+}
+.sky-portfolio .print[data-order="0"] {
+  z-index: 3;
+  transform: rotate(-4deg);
+}
+.sky-portfolio .print[data-order="1"] {
+  z-index: 2;
+  transform: translate(3%, -3%) rotate(4deg) scale(0.983);
+}
+.sky-portfolio .print[data-order="2"] {
+  z-index: 1;
+  transform: translate(5%, -5%) rotate(10deg) scale(0.945);
+}
+@media (hover: hover) {
+  .sky-portfolio .stack:hover .print[data-order="0"] {
+    transform: translateY(-4%) rotateY(-9deg) rotateX(6deg) rotate(-7deg);
+  }
+  .sky-portfolio .stack:hover .print[data-order="2"] {
+    transform: translate(9%, -8%) rotate(13deg) scale(0.945);
+  }
+}
+/* Keep three prints in view as the catalogue grows. */
+.sky-portfolio
+  .print:not([data-order="0"], [data-order="1"], [data-order="2"]) {
+  opacity: 0;
+  transform: translate(5%, -5%) rotate(10deg) scale(0.92);
+  pointer-events: none;
+}
+.sky-portfolio .os-art {
+  container-type: inline-size;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 3%;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 25% 10%, #d5fff0, transparent 68%),
+    linear-gradient(145deg, #74ffd2, #43dfc2);
+}
+.sky-portfolio .os-window {
+  position: absolute;
+  inset: 10% 12% 11%;
+  border-radius: 3.3cqw;
+  background: linear-gradient(150deg, #fff, #e6efff);
+  box-shadow:
+    inset 0.15cqw 0.32cqw 0.26cqw white,
+    0 0.72cqw #aac3db,
+    0 1.2cqw #779ebf,
+    0 4cqw 5cqw -1.6cqw #0a628f87;
+  transform: perspective(140cqw) rotateY(-8deg) rotateX(3deg) rotate(-2deg);
+}
+.sky-portfolio .os-bar {
+  height: 16%;
+  display: flex;
+  align-items: center;
+  gap: 1.5cqw;
+  color: var(--blue);
+  padding-inline: 3.1cqw;
+  font:
+    800 2.85cqw/1 var(--font-display),
+    Arial,
+    sans-serif;
+  letter-spacing: -0.04em;
+}
+.sky-portfolio .os-bar svg:first-child {
+  width: 8cqw;
+}
+.sky-portfolio .os-bar svg:last-child {
+  width: 11cqw;
+  margin-left: auto;
+}
+.sky-portfolio .os-site {
+  position: absolute;
+  inset: 16% 2.7% 4.6%;
+  border-radius: 1.4cqw;
+  overflow: hidden;
+  background: var(--sky) center/100% 100%;
+  text-align: center;
+  color: white;
+}
+.sky-portfolio .os-site span {
+  display: block;
+  font:
+    800 11.4cqw/1 var(--font-display),
+    Arial,
+    sans-serif;
+  letter-spacing: -0.072em;
+  margin-top: 2.4cqw;
+}
+.sky-portfolio .print .os-site img {
+  position: absolute;
+  top: 19%;
+  left: 6%;
+  width: 88%;
+  height: auto;
+  animation: sky-drift-os 4s ease-in-out infinite;
+}
+.sky-portfolio .os-tune {
+  position: absolute;
+  left: 4.8%;
+  top: 47%;
+  width: 19%;
+  rotate: -11deg;
+  filter: drop-shadow(0 2cqw 1.7cqw #13468a5e);
+}
+.sky-portfolio .os-graph {
+  position: absolute;
+  right: 5%;
+  bottom: 11%;
+  width: 25%;
+  height: 30%;
+  background: linear-gradient(155deg, #fff, #eff5ff);
+  border-radius: 2.7cqw;
+  rotate: 16deg;
+  padding: 2.5cqw;
+  box-shadow:
+    0 0.8cqw 0 #acc1d8,
+    0 2cqw 2.5cqw #00377965;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.sky-portfolio .os-graph svg {
+  width: 100%;
+  color: var(--blue);
+}
+.sky-portfolio .os-graph div {
+  height: 64%;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+}
+.sky-portfolio .os-graph i {
+  width: 10%;
+  border-radius: 0.5cqw;
+  background: linear-gradient(#5d91ff, #143dff);
+  height: 100%;
+  transform-origin: bottom;
+  animation: sky-meter 2.8s ease-in-out infinite alternate;
+}
+.sky-portfolio .os-graph i:nth-child(1) {
+  height: 35%;
+}
+.sky-portfolio .os-graph i:nth-child(2) {
+  height: 65%;
+  animation-delay: -1.5s;
+}
+.sky-portfolio .os-graph i:nth-child(3) {
+  height: 48%;
+}
+.sky-portfolio .os-graph i:nth-child(4) {
+  height: 85%;
+  animation-delay: -2s;
+}
+.sky-portfolio .os-graph i:nth-child(5) {
+  height: 60%;
+}
+.sky-portfolio .os-graph i:nth-child(6) {
+  height: 81%;
+  animation-delay: -0.9s;
+}
+.sky-portfolio .os-graph i:nth-child(7) {
+  background: #ff6d11;
+}
+@keyframes sky-drift-os {
+  50% {
+    translate: 0 -4%;
+  }
+}
+@keyframes sky-meter {
+  from {
+    scale: 1 0.68;
+  }
+  to {
+    scale: 1 1;
+  }
+}
+.sky-portfolio .print:not([data-order="0"]) .os-art :is(i, img) {
+  animation-play-state: paused;
+}
+.sky-portfolio dialog h4 + p {
+  margin-top: 0.4em;
+}
+.sky-portfolio #project h3,
+.sky-portfolio #project-title {
+  letter-spacing: -0.048em;
+}
+
+.sky-portfolio .controls {
+  gap: 20px;
+  font-size: 17px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.sky-portfolio .controls .round {
+  background: var(--ice);
+  color: var(--blue);
+  width: 45px;
+  height: 45px;
+}
+.sky-portfolio .controls .round:hover {
+  background: var(--blue);
+  color: white;
+  transform: translateY(-3px);
+}
+.sky-portfolio h3 {
+  font-size: clamp(36px, 4.35vw, 84px);
+  line-height: 1;
+  letter-spacing: -0.062em;
+  color: var(--blue);
+  margin: 0.55em 0 0.32em;
+}
+.sky-portfolio .work-copy p,
+.sky-portfolio dialog p {
+  font-size: clamp(18px, 1.49vw, 26px);
+  letter-spacing: -0.022em;
+  line-height: 1.45;
+}
+.sky-portfolio .under {
+  display: inline-flex;
+  gap: 18px;
+  align-items: center;
+  font-size: clamp(18px, 1.42vw, 25px);
+  letter-spacing: -0.03em;
+  font-weight: 650;
+  color: var(--blue);
+  border-bottom: 2px solid currentColor;
+  margin-top: 1.55em;
+  padding-bottom: 3px;
+}
+.sky-portfolio .under span {
+  font-size: 1.5em;
+  line-height: 1;
+  transition: transform 0.3s;
+}
+.sky-portfolio .under:hover span {
+  transform: rotate(90deg);
+}
+/* A cable runs from beneath the prints into the handheld. */
+.sky-portfolio #projects {
+  position: relative;
+  z-index: 1;
+  padding-bottom: 0;
+  pointer-events: none;
+}
+.sky-portfolio #projects .showcase,
+.sky-portfolio #projects .work-heading {
+  pointer-events: auto;
+}
+.sky-portfolio #projects .showcase {
+  margin-bottom: 0;
+}
+.sky-portfolio #about {
+  position: relative;
+  isolation: isolate;
+  overflow: clip visible;
+  scroll-margin-top: 1vh;
+}
+.sky-portfolio #about:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 85% 53% at 74% 55%,
+    #cfe9ff 0%,
+    #eaf6ff 56%,
+    #fff0 100%
+  );
+  z-index: -2;
+}
+.sky-portfolio #about .chapter {
+  position: relative;
+  padding-block: clamp(170px, 15vw, 268px) clamp(110px, 10vw, 190px);
+}
+.sky-portfolio .link-cord {
+  position: absolute;
+  overflow: visible;
+  pointer-events: none;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  font-size: clamp(8px, 1vw, 19px);
+  stroke-width: 1em;
+}
+.sky-portfolio .bio {
+  display: grid;
+  grid-template-columns: 48% 44%;
+  grid-template-rows: auto 1fr;
+  justify-content: space-between;
+  align-items: start;
+}
+.sky-portfolio .hello h2 {
+  font-size: clamp(43px, 6.15vw, 112px);
+  line-height: 1.08;
+}
+.sky-portfolio .hello p {
+  font-weight: 510;
+  font-size: clamp(19px, 1.78vw, 33px);
+  letter-spacing: -0.036em;
+  line-height: 1.31;
+  margin-top: 0.8em;
+  max-width: 35ch;
+}
+.sky-portfolio .hello strong {
+  color: var(--blue);
+}
+.sky-portfolio .library {
+  min-width: 0;
+  grid-column: 1;
+  margin-top: clamp(26px, 2.7vw, 55px);
+  min-height: clamp(338px, 24vw, 460px);
+}
+.sky-portfolio .modes {
+  display: flex;
+  align-items: center;
+  gap: clamp(19px, 2.35vw, 48px);
+  line-height: 1.14;
+}
+.sky-portfolio .modes button {
+  font-size: clamp(17px, 1.5vw, 29px);
+  font-weight: 650;
+  position: relative;
+  letter-spacing: -0.043em;
+  color: #506ba4;
+  transition: color 0.23s;
+  padding-block: 5px;
+}
+.sky-portfolio .modes button[aria-pressed="true"],
+.sky-portfolio .modes button:hover {
+  color: var(--blue);
+}
+.sky-portfolio .modes button[aria-pressed="true"]:after {
+  content: "";
+  width: 100%;
+  height: 5px;
+  background: #ff651d;
+  border-radius: 70% 40% 50% 65%;
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  transform: rotate(-2deg);
+  animation: sky-mark 0.3s ease-out;
+  transform-origin: left;
+}
+@keyframes sky-mark {
+  from {
+    scale: 0 1;
+  }
+}
+.sky-portfolio .selector {
+  display: flex;
+  position: relative;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 36em;
+  margin: clamp(20px, 1.9vw, 37px) 0 clamp(16px, 1.5vw, 31px);
+  gap: 7px;
+}
+.sky-portfolio .selector button {
+  position: relative;
+  transition:
+    translate 0.2s,
+    color 0.2s;
+}
+.sky-portfolio .selector button:hover {
+  translate: 0 -3px;
+}
+.sky-portfolio .selector.years:before {
+  content: "";
+  position: absolute;
+  top: 12px;
+  left: 4%;
+  right: 4%;
+  height: 3px;
+  background: #9cbfff;
+}
+.sky-portfolio .years button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-weight: 650;
+  font-size: clamp(15px, 1.15vw, 23px);
+  letter-spacing: -0.02em;
+  gap: 4px;
+  color: #476594;
+  min-width: 10%;
+}
+.sky-portfolio .years button:before {
+  content: "";
+  display: block;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: inset 0 0 0 3px #789ffd;
+  margin: 7px 0;
+  transition: 0.3s;
+}
+.sky-portfolio .years button[aria-pressed="true"] {
+  color: var(--blue);
+}
+.sky-portfolio .years button[aria-pressed="true"]:before {
+  background: var(--blue);
+  box-shadow:
+    0 0 0 3px white,
+    0 0 0 6px var(--blue);
+}
+.sky-portfolio .selector:not(.years) button {
+  display: grid;
+  place-items: center;
+  width: 11.9%;
+  border-radius: 24%;
+  aspect-ratio: 1.08;
+  background: linear-gradient(160deg, #fff, #f3faff);
+  box-shadow:
+    0 0.18em 0 #b6cff6,
+    0 0.34em 0.45em #0c40bf20,
+    inset 0 0 0 1px #c5dcff;
+  color: var(--blue);
+  font-weight: 800;
+  font-family: var(--font-display), Arial, sans-serif;
+  font-size: clamp(15px, 1.48vw, 26px);
+  letter-spacing: -0.05em;
+}
+.sky-portfolio .selector:not(.years) button[aria-pressed="true"] {
+  color: white;
+  background: linear-gradient(160deg, #416bff, var(--blue));
+  box-shadow:
+    0 0.18em 0 #0026b7,
+    inset 0 0 0 1px #032dff;
+  translate: 0 2px;
+}
+.sky-portfolio .selector button svg {
+  width: 52%;
+  height: auto;
+}
+.sky-portfolio .selector button[data-tip]:is(:hover, :focus-visible):after {
+  content: attr(data-tip);
+  position: absolute;
+  left: 50%;
+  bottom: 125%;
+  background: var(--ink);
+  color: white;
+  font:
+    600 14px/1.2 var(--font-sans),
+    sans-serif;
+  letter-spacing: 0;
+  border-radius: 8px;
+  padding: 7px 10px;
+  white-space: normal;
+  width: max-content;
+  max-width: 14em;
+  text-align: center;
+  transform: translateX(-50%);
+  z-index: 5;
+}
+.sky-portfolio .selector button[data-tip]:first-child:after {
+  left: 0;
+  transform: none;
+}
+.sky-portfolio .selector button[data-tip]:last-child:after {
+  left: auto;
+  right: 0;
+  transform: none;
+}
+.sky-portfolio #entry h3 {
+  font-size: clamp(30px, 3.15vw, 60px);
+  letter-spacing: -0.045em;
+  margin: 0 0 0.3em;
+}
+.sky-portfolio #entry h4 {
+  font-size: clamp(17px, 1.35vw, 26px);
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  margin: 0 0 0.32em;
+}
+.sky-portfolio #entry time {
+  font-size: clamp(14px, 1.08vw, 23px);
+  font-weight: 550;
+  color: #46659b;
+}
+.sky-portfolio #entry p {
+  font-size: clamp(17px, 1.27vw, 25px);
+  line-height: 1.42;
+  letter-spacing: -0.018em;
+  margin-top: 0.75em;
+  max-width: 52ch;
+}
+.sky-portfolio #entry .skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.28em 0.62em;
+  list-style: none;
+  padding: 0;
+  margin: 1em 0 0;
+  font-size: clamp(17px, 1.42vw, 28px);
+  font-weight: 570;
+  letter-spacing: -0.03em;
+}
+.sky-portfolio .skills li:not(:last-child):after {
+  content: "✦";
+  margin-left: 0.8em;
+  color: #ff6417;
+  font-size: 0.68em;
+  vertical-align: middle;
+}
+.sky-portfolio #entry .under {
+  margin-top: 0.95em;
+}
+.sky-portfolio #entry .credential {
+  line-height: 1.06;
+  font-size: clamp(27px, 2.7vw, 52px);
+}
+/* Enamel shell, inset screen and mechanical keys. All controls are real buttons. */
+.sky-portfolio .arcade {
+  grid-column: 2;
+  grid-row: 1/3;
+  position: relative;
+  width: 94%;
+  margin: 1.5% 0 0 1%;
+  perspective: 1700px;
+  container-type: inline-size;
+}
+.sky-portfolio .console {
+  position: relative;
+  aspect-ratio: 1/1.09;
+  transform: rotate(8deg) rotateY(-9deg) rotateX(7deg);
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .sky-portfolio .console:hover {
+    transform: rotate(4deg) rotateY(-4deg) rotateX(2deg) translateY(-1%);
+  }
+}
+.sky-portfolio .frame,
+.sky-portfolio .console:before,
+.sky-portfolio .console:after {
+  position: absolute;
+  inset: 0;
+  border-radius: 9cqw 9cqw 20cqw 9cqw;
+}
+.sky-portfolio .console:before,
+.sky-portfolio .console:after {
+  content: "";
+}
+.sky-portfolio .console:before {
+  transform: translate3d(-2.4%, 3.6%, -3px);
+  background: linear-gradient(
+    135deg,
+    #215bff 3%,
+    #041f9b 11%,
+    #376aff 32%,
+    #1230c0 53%,
+    #051eb3 80%,
+    #376dff 95%
+  );
+  box-shadow:
+    inset 0.25cqw -0.5cqw 0.4cqw #06229d,
+    -1cqw 2.4cqw 2.3cqw -1.5cqw #102d9775,
+    -2cqw 5.8cqw 7cqw -1.2cqw #1b4ecc4d;
+}
+.sky-portfolio .console:after {
+  transform: translate3d(-1.3%, 1.7%, -2px);
+  background: linear-gradient(
+    134deg,
+    #6cafff 0%,
+    #043ddd 40%,
+    #174aff 50%,
+    #091d9c 82%,
+    #1344f3
+  );
+  box-shadow: -0.22cqw 0.24cqw 0.18cqw #06177c;
+}
+.sky-portfolio .frame {
+  background: linear-gradient(
+    123deg,
+    #528cff 0%,
+    #245cff 9%,
+    #1748ff 37%,
+    #0538f9 59%,
+    #0a35e9 83%,
+    #1648ff 98%
+  );
+  box-shadow:
+    inset 0.32cqw 0.43cqw 0.54cqw #dfefff9c,
+    inset -0.24cqw -0.6cqw 0.72cqw #001bb8,
+    inset 0.9cqw 0.94cqw 2cqw #90c6ff69;
+}
+.sky-portfolio .jack {
+  position: absolute;
+  top: -10%;
+  left: 27%;
+  width: 5%;
+  height: 11%;
+  transform: translateZ(-4px);
+  border-radius: 25% 25% 0 0;
+  background: linear-gradient(
+    90deg,
+    #0522bb,
+    #629aff 30%,
+    #1952ff 52%,
+    #071182
+  );
+  box-shadow: inset 0 1px 1px white;
+}
+.sky-portfolio .jack:before,
+.sky-portfolio .jack:after,
+.sky-portfolio .jack i {
+  content: "";
+  position: absolute;
+  left: -8%;
+  width: 116%;
+  height: 19%;
+  bottom: 8%;
+  border-radius: 0.5cqw;
+  background: linear-gradient(
+    90deg,
+    #273685,
+    #e2f5ff 25%,
+    #fff 40%,
+    #475982 75%,
+    #9fb6e6
+  );
+}
+.sky-portfolio .jack:after {
+  bottom: auto;
+  top: -27%;
+  width: 65%;
+  height: 31%;
+  left: 17%;
+  background: repeating-linear-gradient(
+      0deg,
+      #041e96aa 0 8%,
+      transparent 9% 25%
+    ),
+    linear-gradient(90deg, #1633b5, #548eff, #0821ac);
+}
+.sky-portfolio .jack i {
+  top: 0;
+  height: 1px;
+}
+.sky-portfolio .bezel {
+  position: absolute;
+  inset: 5.4% 6% 33%;
+  background: linear-gradient(125deg, #fffef6, #e5ebff 65%, #d6e0ff);
+  border-radius: 5cqw 5cqw 10cqw 5cqw;
+  box-shadow:
+    0 0.45cqw 0 0.28cqw #0c248c,
+    0 -0.2cqw 0.22cqw 0.2cqw #0a2cbd,
+    inset 0.28cqw 0.4cqw 0.3cqw white,
+    inset -0.35cqw -0.5cqw 0.6cqw #aebce2;
+}
+.sky-portfolio .screen {
+  position: absolute;
+  inset: 7% 5.6% 17.8%;
+  border-radius: 2.45cqw;
+  overflow: hidden;
+  background: #245bff;
+  box-shadow:
+    0 0 0 0.91cqw #10245a,
+    0 -0.65cqw 0 1cqw #8394b8,
+    0 0.46cqw 0.5cqw 0.85cqw #fff;
+}
+.sky-portfolio #city {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+.sky-portfolio .screen:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0.5cqw 1cqw 2cqw #031d6575;
+  background: linear-gradient(
+      121deg,
+      #ffffff36 0% 12%,
+      #ffffff09 12% 28%,
+      transparent 28%
+    ),
+    repeating-linear-gradient(
+      0deg,
+      #021b4812 0 0.17cqw,
+      transparent 0.17cqw 0.62cqw
+    );
+}
+.sky-portfolio .trim {
+  position: absolute;
+  inset: auto 8% 3% 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 10%;
+  color: #435577;
+  font:
+    bold 1.86cqw/1 Arial,
+    sans-serif;
+  letter-spacing: 0.1em;
+}
+.sky-portfolio .trim i {
+  display: inline-block;
+  border-radius: 50%;
+  background: #ff4821;
+  margin-right: 0.6em;
+  width: 0.92em;
+  height: 0.92em;
+  box-shadow:
+    0 0 0.25em #f57653,
+    inset 0.1em 0.13em 0.16em #b72915;
+}
+.sky-portfolio .trim svg {
+  width: 20%;
+  position: absolute;
+  left: 40%;
+  color: #0c34d2;
+}
+.sky-portfolio .pad {
+  position: absolute;
+  bottom: 5.8%;
+  left: 8%;
+  width: 24%;
+  aspect-ratio: 1;
+  background: linear-gradient(155deg, #0024bc, #4d7dff);
+  border-radius: 100%;
+  box-shadow:
+    0 0.24cqw 0.4cqw #6292ff,
+    inset 0.16cqw 0.38cqw 0.6cqw #001476;
+}
+.sky-portfolio .pad:before,
+.sky-portfolio .pad:after {
+  content: "";
+  position: absolute;
+  inset: 6%;
+  clip-path: polygon(
+    33% 0,
+    67% 0,
+    67% 33%,
+    100% 33%,
+    100% 67%,
+    67% 67%,
+    67% 100%,
+    33% 100%,
+    33% 67%,
+    0 67%,
+    0 33%,
+    33% 33%
+  );
+  background: #081637;
+  translate: -0.4cqw 0.65cqw;
+}
+.sky-portfolio .pad:after {
+  background: linear-gradient(
+    150deg,
+    #4d628d 0%,
+    #203463 22%,
+    #172750 75%,
+    #0d1d49
+  );
+  translate: 0 -0.5cqw;
+  pointer-events: none;
+}
+.sky-portfolio .pad button {
+  position: absolute;
+  width: 35%;
+  height: 35%;
+  display: grid;
+  place-items: center;
+  z-index: 1;
+  touch-action: manipulation;
+}
+.sky-portfolio .pad button:nth-child(1) {
+  left: 32.5%;
+  top: 0;
+}
+.sky-portfolio .pad button:nth-child(2) {
+  left: 0;
+  top: 32.5%;
+  rotate: -90deg;
+}
+.sky-portfolio .pad button:nth-child(3) {
+  right: 0;
+  top: 32.5%;
+  rotate: 90deg;
+}
+.sky-portfolio .pad button:nth-child(4) {
+  bottom: 0;
+  left: 32.5%;
+  rotate: 180deg;
+}
+.sky-portfolio .pad button:after {
+  content: "";
+  width: 43%;
+  height: 32%;
+  background: #9bb8ee;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+.sky-portfolio .pad button:hover:after,
+.sky-portfolio .pad button:active:after {
+  background: white;
+}
+.sky-portfolio .pad:has(button:active):after {
+  translate: 0 0.45cqw;
+}
+.sky-portfolio .fire {
+  position: absolute;
+  right: 7%;
+  bottom: 9%;
+  width: 35%;
+  height: 16%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5%;
+  rotate: -22deg;
+  border-radius: 20cqw;
+  background: linear-gradient(#0723ad, #426cff);
+  box-shadow:
+    inset 0.23cqw 0.67cqw 0.9cqw #001da0,
+    0 0.27cqw 0.43cqw #668aff;
+}
+.sky-portfolio .fire button {
+  position: relative;
+  background: radial-gradient(circle at 38% 27%, #ff8939, #ff5d0a 63%, #fd3f07);
+  border-radius: 50%;
+  width: 43%;
+  aspect-ratio: 1;
+  translate: 0 -0.9cqw;
+  box-shadow:
+    0 1.2cqw 0.1cqw #aa2605,
+    0 1.9cqw 1.1cqw #0815728a,
+    inset 0.13cqw 0.38cqw 0.45cqw #ffd193,
+    inset -0.18cqw -0.43cqw 0.63cqw #ef2704;
+  font:
+    bold 5.9cqw/1 var(--font-display),
+    sans-serif;
+  color: #fff;
+  rotate: 22deg;
+  text-shadow: 0.1cqw 0.25cqw 0.15cqw #b7250aa8;
+  transition:
+    translate 0.12s,
+    box-shadow 0.12s;
+}
+.sky-portfolio .fire button:first-child {
+  background: radial-gradient(circle at 36% 26%, #ffeb73, #ffd41b 70%);
+  box-shadow:
+    0 1.2cqw 0.12cqw #cd8102,
+    0 1.9cqw 1.1cqw #0815728a,
+    inset 0.12cqw 0.34cqw 0.5cqw #fff8be,
+    inset -0.18cqw -0.32cqw 0.44cqw #ec9005;
+  color: #16389b;
+  text-shadow: none;
+}
+.sky-portfolio .fire button:hover {
+  translate: 0 -1.2cqw;
+}
+.sky-portfolio .fire button:active {
+  translate: 0 0.1cqw;
+  box-shadow: 0 0.3cqw 0.1cqw #10258089;
+}
+.sky-portfolio .console button:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 3px;
+}
+.sky-portfolio .speaker {
+  position: absolute;
+  bottom: 8%;
+  left: 37%;
+  width: 16%;
+  height: 9%;
+  display: flex;
+  gap: 6%;
+  align-items: center;
+}
+.sky-portfolio .speaker i {
+  background: #041f96;
+  width: 8%;
+  height: 50%;
+  border-radius: 1cqw;
+  box-shadow:
+    inset 0.16cqw 0.19cqw 0.21cqw #000a61,
+    0.14cqw 0.16cqw 0.1cqw #427fff;
+}
+.sky-portfolio .speaker i:nth-child(2n) {
+  height: 77%;
+}
+.sky-portfolio .speaker i:nth-child(4) {
+  height: 100%;
+}
+.sky-portfolio .sparkle {
+  position: absolute;
+  pointer-events: none;
+  animation: sky-shine 2.8s ease-in-out infinite;
+}
+.sky-portfolio .sparkle.first {
+  width: 10%;
+  right: -15%;
+  top: 3%;
+  color: var(--sun);
+  rotate: 12deg;
+}
+.sky-portfolio .sparkle.second {
+  width: 6%;
+  left: -15%;
+  bottom: 17%;
+  color: var(--blue);
+  rotate: -16deg;
+  animation-delay: -1.4s;
+}
+.sky-portfolio dialog[open] {
+  animation: sky-arrive 0.4s ease-out;
+}
+@media (max-width: 1000px) {
+  .sky-portfolio .bio {
+    grid-template-columns: 51% 43%;
+    align-items: start;
+  }
+  .sky-portfolio .arcade {
+    margin-top: 18%;
+  }
+  .sky-portfolio .modes {
+    gap: 5%;
+  }
+  .sky-portfolio .hello p {
+    font-size: 18px;
+  }
+  .sky-portfolio .library {
+    min-height: 355px;
+  }
+}
+@media (max-width: 740px) {
+  .sky-portfolio #about .chapter {
+    padding-top: clamp(90px, 19vw, 145px);
+    padding-bottom: 70px;
+  }
+  .sky-portfolio #about:before {
+    background: radial-gradient(
+      ellipse 85% 40% at 66% 43%,
+      #cfe9ff 0%,
+      #eaf6ff 65%,
+      #fff0 100%
+    );
+  }
+  .sky-portfolio .bio {
+    display: flex;
+    flex-direction: column;
+  }
+  .sky-portfolio .hello h2 {
+    font-size: 12.3vw;
+  }
+  .sky-portfolio .hello p {
+    font-size: clamp(17px, 4.65vw, 25px);
+    max-width: unset;
+  }
+  .sky-portfolio .arcade {
+    width: min(68%, 310px);
+    margin: clamp(69px, 16.8vw, 108px) auto 38px;
+  }
+  .sky-portfolio .arcade .console,
+  .sky-portfolio .arcade .console:hover {
+    transform: rotate(6deg) rotateY(-6deg);
+  }
+  .sky-portfolio .sparkle.first {
+    right: -18%;
+  }
+  .sky-portfolio .sparkle.second {
+    left: -16%;
+    bottom: 25%;
+  }
+  .sky-portfolio .library {
+    width: 100%;
+    margin-top: 16px;
+    min-height: 344px;
+  }
+  .sky-portfolio .modes {
+    gap: 0;
+    justify-content: space-between;
+  }
+  .sky-portfolio .pad {
+    width: 30%;
+    left: 6%;
+    bottom: 3.6%;
+  }
+  .sky-portfolio .fire {
+    width: 39%;
+    right: 5%;
+    bottom: 9%;
+    height: 18%;
+  }
+  .sky-portfolio .speaker {
+    left: 38%;
+    width: 14%;
+  }
+  .sky-portfolio .fire button:after,
+  .sky-portfolio .pad button:before {
+    content: "";
+    position: absolute;
+    inset: -12%;
+  }
+  .sky-portfolio .modes button {
+    font-size: clamp(16px, 4.6vw, 23px);
+  }
+  .sky-portfolio .selector {
+    max-width: none;
+    margin: 22px 0;
+  }
+  .sky-portfolio .selector button[data-tip]:after {
+    display: none;
+  }
+  .sky-portfolio .selector:not(.years) button {
+    font-size: clamp(14px, 4vw, 22px);
+  }
+  .sky-portfolio .years button {
+    font-size: 15px;
+  }
+  .sky-portfolio #entry h3 {
+    font-size: clamp(31px, 8vw, 43px);
+  }
+  .sky-portfolio #entry h4 {
+    font-size: 18px;
+  }
+  .sky-portfolio #entry p,
+  .sky-portfolio #entry .skills {
+    font-size: 17px;
+  }
+}
+.sky-portfolio .console:before,
+.sky-portfolio .console:after,
+.sky-portfolio .jack {
+  pointer-events: none;
+}
+.sky-portfolio .frame {
+  transform: translateZ(1px);
+}
+@media (min-width: 1001px) {
+  .sky-portfolio #about {
+    scroll-margin-top: calc(14svh - min(15vw, 268px));
+  }
+}
+@media (max-width: 740px) {
+  .sky-portfolio #about {
+    scroll-margin-top: calc(38px - clamp(90px, 19vw, 145px));
+  }
+}
+
+body:has(.sky-portfolio dialog[open]) {
+  overflow: hidden;
+}
+.sky-portfolio dialog {
+  width: min(630px, 92vw);
+  max-height: 87svh;
+  color: var(--ink);
+  border: none;
+  border-radius: 30px;
+  padding: clamp(32px, 4vw, 64px);
+}
+.sky-portfolio dialog::backdrop {
+  background: #02279065;
+  backdrop-filter: blur(6px);
+}
+.sky-portfolio dialog .round {
+  position: absolute;
+  right: 20px;
+  top: 20px;
+  font-size: 30px;
+  width: 40px;
+  height: 40px;
+}
+.sky-portfolio dialog h3 {
+  font-size: clamp(32px, 3.6vw, 54px);
+  margin-top: 0.63em;
+}
+.sky-portfolio dialog p {
+  font-size: 18px;
+  margin-top: 0.6em;
+}
+.sky-portfolio dialog h4 {
+  font-size: 21px;
+  margin: 1.35em 0 0;
+  letter-spacing: -0.035em;
+  color: var(--blue);
+}
+.sky-portfolio footer {
+  position: relative;
+  isolation: isolate;
+  color: white;
+  padding: 12vw var(--gutter) 4vw;
+  text-align: center;
+  overflow: hidden;
+}
+.sky-portfolio footer:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(0deg, #fff, transparent 25%),
+    var(--sky) center/132% 100%;
+  transform: rotate(180deg);
+}
+.sky-portfolio .outro h2 {
+  font-size: 16vw;
+  color: white;
+}
+.sky-portfolio .email {
+  font-size: clamp(22px, 3.2vw, 78px);
+  justify-content: center;
+  gap: 16px;
+  letter-spacing: -0.045em;
+  font-weight: 600;
+  margin-top: 1.8vw;
+}
+.sky-portfolio .email a:hover {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+.sky-portfolio #copy {
+  position: relative;
+  padding: 9px;
+}
+.sky-portfolio #copy span {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 15px;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.sky-portfolio .closing {
+  justify-content: space-between;
+  margin-top: 10vw;
+}
+.sky-portfolio .closing > div {
+  gap: 3vw;
+}
+.sky-portfolio .closing > div a {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  font-size: clamp(16px, 1.4vw, 26px);
+  font-weight: 650;
+  letter-spacing: -0.025em;
+}
+.sky-portfolio .closing > div a:hover {
+  color: var(--sun);
+}
+.sky-portfolio .closing .round {
+  background: white;
+  color: var(--blue);
+}
+@media (max-width: 950px) {
+  .sky-portfolio .chapter {
+    width: 89%;
+  }
+  .sky-portfolio .showcase {
+    grid-template-columns: 52% 40%;
+  }
+  .sky-portfolio .controls .round {
+    width: 40px;
+    height: 40px;
+  }
+
+  .sky-portfolio .work-copy p {
+    font-size: 17px;
+  }
+  .sky-portfolio .under {
+    margin-top: 1.1em;
+  }
+}
+@media (max-width: 740px) {
+  .sky-portfolio .chapter {
+    width: 87%;
+    padding-block: 75px;
+  }
+  .sky-portfolio .showcase {
+    display: block;
+  }
+  .sky-portfolio .showcase {
+    margin: 14vw 0 0;
+  }
+  .sky-portfolio .work-copy {
+    margin-top: 12vw;
+    position: relative;
+  }
+  .sky-portfolio .stack {
+    width: 91%;
+    margin-left: 2%;
+  }
+  .sky-portfolio .controls {
+    gap: 13px;
+    font-size: 15px;
+  }
+  .sky-portfolio .work-copy h3 {
+    font-size: clamp(38px, 9vw, 54px);
+  }
+  .sky-portfolio .work-copy p {
+    font-size: 19px;
+  }
+
+  .sky-portfolio h2 {
+    font-size: 11.6vw;
+  }
+  .sky-portfolio .flower {
+    width: 8vw;
+  }
+
+  .sky-portfolio footer {
+    padding: 130px var(--gutter) 28px;
+  }
+  .sky-portfolio footer:before {
+    background-size:
+      100% 100%,
+      140% 100%;
+  }
+  .sky-portfolio .closing {
+    margin-top: 90px;
+  }
+  .sky-portfolio .closing .round {
+    width: 38px;
+    height: 38px;
+  }
+  .sky-portfolio .closing > div a {
+    font-size: 15px;
+    gap: 4px;
+  }
+  .sky-portfolio .closing > div a svg {
+    width: 14px;
+  }
+  .sky-portfolio .email {
+    margin-top: 20px;
+    gap: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(.sky-portfolio) {
+    scroll-behavior: auto;
+  }
+  .sky-portfolio *,
+  .sky-portfolio *::before,
+  .sky-portfolio *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.sky-portfolio .plain-cover {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  padding: 6%;
+  color: var(--blue);
+  font:
+    800 clamp(22px, 4vw, 76px) / 1 var(--font-display),
+    sans-serif;
+  letter-spacing: -0.045em;
+  text-align: center;
+  border-radius: 3%;
+  background-color: #ebf6ff;
+}
+.sky-portfolio .selector {
+  flex-wrap: wrap;
+}
+.sky-portfolio .selector.years:has(> :nth-child(6))::before {
+  display: none;
+}
+
+.sky-portfolio .case-links {
+  display: flex;
+  gap: 1.5em;
+}
+.sky-portfolio #entry h4,
+.sky-portfolio dialog h4 {
+  font-weight: 700;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sky-portfolio .entry-copy {
+    animation: sky-entry 0.3s ease-out;
+  }
+  @keyframes sky-entry {
+    from {
+      opacity: 0.1;
+      transform: translateY(10px);
+    }
+  }
+}

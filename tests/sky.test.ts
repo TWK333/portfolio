@@ -1,0 +1,67 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+
+import { defaultPortfolioContent } from "@/lib/cms/defaults";
+import { buildSkyProfile, buildSkyProjects } from "@/lib/sky/data";
+
+test("V3 presents the portfolio CMS and preserves the Wat2Wear cover on old records", () => {
+  const projects = structuredClone(defaultPortfolioContent.projects);
+  const wardrobe = projects.find((p) => p.label === "WARDROBE")!;
+  assert.equal(wardrobe.images[0], "/projects/wat2wear.png");
+  wardrobe.images = [];
+  const entries = buildSkyProjects(projects);
+  assert.equal(entries[0].animatedCover, true);
+  assert.match(entries[0].summary, /private CMS/);
+  assert.match(entries[0].sections.flat().join(" "), /three layouts/);
+  assert.equal(
+    entries.find((item) => item.short === "Wat2Wear")?.image,
+    "/projects/wat2wear.png",
+  );
+});
+
+test("V3 respects CMS ordering, new entries, edits, custom media and deletions", () => {
+  const [portfolio, wardrobe] = structuredClone(
+    defaultPortfolioContent.projects,
+  );
+  portfolio.images = ["/api/media/custom.webp"];
+  wardrobe.title = "New wardrobe";
+  wardrobe.description = "Revised project description";
+  wardrobe.order = -1;
+  const added = {
+    ...portfolio,
+    id: "new",
+    title: "Studio",
+    images: [],
+    label: "STUDIO",
+    order: 1,
+  };
+  const entries = buildSkyProjects([added, portfolio, wardrobe]);
+  assert.deepEqual(
+    entries.map((p) => p.short),
+    ["New wardrobe", "Portfolio OS", "Studio"],
+  );
+  assert.equal(entries[0].summary, wardrobe.description);
+  assert.deepEqual(entries[0].sections, []);
+  assert.equal(entries[1].animatedCover, false);
+  assert.equal(entries[1].image, portfolio.images[0]);
+  assert.equal(entries[2].image, "");
+  assert.deepEqual(buildSkyProjects([]), []);
+});
+
+test("V3 maps education and work into one timeline and reflects profile edits", () => {
+  const content = structuredClone(defaultPortfolioContent);
+  content.about = { title: "My story", body: "An edited introduction." };
+  content.experience[0].organization = "Studio";
+  content.experience[0].description = "An edited description.";
+  content.skills = [];
+  content.certifications = [];
+  const profile = buildSkyProfile(content);
+  assert.equal(profile.heading, content.about.title);
+  assert.equal(profile.intro, content.about.body);
+  assert.equal(profile.stations[0].kind, "education");
+  assert.equal(profile.stations.at(-1)?.kind, "experience");
+  assert.equal(profile.stations.at(-1)?.organization, "Studio");
+  assert.equal(profile.stations.at(-1)?.description, "An edited description.");
+  assert.deepEqual(profile.skills, []);
+  assert.deepEqual(profile.awards, []);
+});
