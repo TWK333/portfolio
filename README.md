@@ -46,7 +46,7 @@ motion preferences, and shows a static illustration when WebGL 2 is unavailable.
 - `next-themes`
 - pnpm
 
-Node.js 22.13+ is required by the pinned pnpm toolchain.
+Use Node.js 22.x (22.13.0 or later) with pnpm 11.16.0.
 
 ## Development
 
