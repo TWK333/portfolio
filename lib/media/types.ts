@@ -8,6 +8,7 @@ export type MediaAsset = {
   contentType: string;
   kind: MediaKind | string;
   size: number;
+  usedBy?: string[];
   uploadedAt?: string;
   url: string;
 };

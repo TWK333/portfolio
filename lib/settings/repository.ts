@@ -1,5 +1,6 @@
 import "server-only";
 
+import { missingBrandImages } from "@/lib/media/references";
 import { cache } from "react";
 
 import {
@@ -8,9 +9,18 @@ import {
   isDatabaseConfigured,
 } from "@/lib/db/mongodb";
 import { defaultSiteSettings } from "@/lib/settings/defaults";
-import type { SiteSettings } from "@/lib/settings/types";
+import { isPortfolioDesign, type SiteSettings } from "@/lib/settings/types";
+
+// Local development can switch designs even when no MongoDB is configured.
+export function usesLocalSettings() {
+  return process.env.NODE_ENV === "development" && !isDatabaseConfigured();
+}
 
 export async function getSiteSettings(): Promise<SiteSettings> {
+  if (usesLocalSettings()) {
+    const { readLocalSettings } = await import("./local");
+    return readLocalSettings();
+  }
   if (!isDatabaseConfigured()) {
     return structuredClone(defaultSiteSettings);
   }
@@ -24,11 +34,17 @@ export async function getSiteSettings(): Promise<SiteSettings> {
     return structuredClone(defaultSiteSettings);
   }
 
-  return {
+  const storedData = doc.data as Partial<SiteSettings>;
+  const settings = {
     ...structuredClone(defaultSiteSettings),
-    ...doc.data,
-    social: { ...defaultSiteSettings.social, ...doc.data.social },
+    ...storedData,
+    designVersion: isPortfolioDesign(storedData.designVersion)
+      ? storedData.designVersion
+      : defaultSiteSettings.designVersion,
+    social: { ...defaultSiteSettings.social, ...storedData.social },
   };
+  for (const key of await missingBrandImages(settings)) settings[key] = "";
+  return settings;
 }
 
 /**
@@ -44,13 +60,22 @@ export const getCachedSiteSettings = cache(async (): Promise<SiteSettings> => {
   }
 });
 
-export async function saveSiteSettings(data: SiteSettings): Promise<SiteSettings> {
+export async function saveSiteSettings(
+  data: SiteSettings,
+): Promise<SiteSettings> {
+  if (usesLocalSettings()) {
+    const { writeLocalSettings } = await import("./local");
+    return writeLocalSettings(data);
+  }
   await ensureDatabaseIndexes();
   const db = await getDatabase();
   const now = new Date();
   await db.collection("settings").updateOne(
     { key: "site" },
-    { $set: { key: "site", data, updatedAt: now }, $setOnInsert: { createdAt: now } },
+    {
+      $set: { key: "site", data, updatedAt: now },
+      $setOnInsert: { createdAt: now },
+    },
     { upsert: true },
   );
   return data;

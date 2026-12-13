@@ -105,7 +105,6 @@ export function AdminLoginForm({ nextPath }: { nextPath: string }) {
           <input
             autoComplete="current-password"
             id="password"
-            minLength={8}
             name="password"
             placeholder="Your administrator password"
             required

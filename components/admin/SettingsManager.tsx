@@ -1,11 +1,15 @@
 "use client";
 
+import Image from "next/image";
+import { brandFields, type BrandField } from "@/lib/media/branding";
 import { useState, type ChangeEvent } from "react";
 import { FaXTwitter } from "react-icons/fa6";
 import {
+  FiExternalLink,
   FiFile,
   FiGithub,
   FiInstagram,
+  FiLayers,
   FiLinkedin,
   FiSave,
 } from "react-icons/fi";
@@ -14,8 +18,42 @@ import { AdminNotice } from "@/components/admin/ui/AdminNotice";
 import { AdminPageHeader } from "@/components/admin/ui/AdminPageHeader";
 import { MediaPickerModal } from "@/components/admin/ui/MediaPickerModal";
 import { adminFetch, readApiError } from "@/lib/http/admin-client";
-import type { SiteSettings } from "@/lib/settings/types";
+import {
+  PORTFOLIO_DESIGN_VERSIONS,
+  DEFAULT_DESIGN,
+  type PortfolioDesignVersion,
+  type SiteSettings,
+} from "@/lib/settings/types";
 import { isHexColor, isPlainRecord } from "@/lib/validation/shared";
+
+const branding = {
+  logoUrl: { label: "Site logo", hint: "All headers · wide transparent image" },
+  faviconUrl: { label: "Favicon", hint: "Browser tab · square image" },
+  skyBackgroundUrl: {
+    label: "V3 sky",
+    hint: "Hero and footer · landscape image",
+  },
+} as const;
+
+const designs = {
+  v3: {
+    name: "Above the Clouds",
+    description:
+      "Blue skies, a 3D computer, project prints and a playable profile.",
+  },
+  v2: {
+    name: "Spatial Monograph",
+    description: "Horizontal gallery, WebGL landscape and a draggable badge.",
+  },
+  v1: {
+    name: "Classic Editorial",
+    description:
+      "Vertical layout with a 3D profile card and light or dark themes.",
+  },
+} satisfies Record<
+  PortfolioDesignVersion,
+  { name: string; description: string }
+>;
 
 function parseKeywords(raw: string): string[] {
   return raw
@@ -52,7 +90,9 @@ function parseMetaTags(
 
 export function SettingsManager({
   initialSettings,
+  localOnly,
 }: {
+  localOnly: boolean;
   initialSettings: SiteSettings;
 }) {
   const [settings, setSettings] = useState(initialSettings);
@@ -63,7 +103,7 @@ export function SettingsManager({
     JSON.stringify(initialSettings.metaTags, null, 2),
   );
   const [metaTagsError, setMetaTagsError] = useState<string | null>(null);
-  const [resumePickerOpen, setResumePickerOpen] = useState(false);
+  const [picker, setPicker] = useState<BrandField | "resumeUrl" | null>(null);
   const [status, setStatus] = useState<{
     tone: "info" | "success" | "error";
     text: string;
@@ -74,6 +114,9 @@ export function SettingsManager({
     (key: "seoTitle" | "seoDescription" | "resumeUrl" | "themeAccent") =>
     (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
       setSettings((value) => ({ ...value, [key]: event.target.value }));
+
+  const setDesignVersion = (designVersion: PortfolioDesignVersion) =>
+    setSettings((value) => ({ ...value, designVersion }));
 
   const social =
     (key: keyof SiteSettings["social"]) =>
@@ -125,7 +168,9 @@ export function SettingsManager({
       setMetaTagsText(JSON.stringify(saved.metaTags, null, 2));
       setStatus({
         tone: "success",
-        text: "Settings saved and applied to the public portfolio.",
+        text: localOnly
+          ? "Settings saved to this development server."
+          : "Settings saved and applied to the public portfolio.",
       });
     } catch {
       setStatus({
@@ -167,7 +212,9 @@ export function SettingsManager({
         title="Configure Portfolio OS."
       />
 
-      {status ? <AdminNotice tone={status.tone}>{status.text}</AdminNotice> : null}
+      {status ? (
+        <AdminNotice tone={status.tone}>{status.text}</AdminNotice>
+      ) : null}
 
       <div className="mc-settings-grid">
         <article className="mc-setting-panel">
@@ -249,7 +296,122 @@ export function SettingsManager({
             <h2>Portfolio display</h2>
             <span>Live surface</span>
           </header>
-          <p>Files and visual settings used on the public site.</p>
+          <p>
+            Active design version, files, and visual settings used on the public
+            site.
+          </p>
+
+          <div className="mc-design-switcher">
+            <div className="mc-design-switcher-head">
+              <span className="mc-design-switcher-title">
+                <FiLayers aria-hidden="true" />
+                Portfolio design
+              </span>
+            </div>
+
+            <div
+              aria-label="Select portfolio design version"
+              className="mc-design-options"
+              role="group"
+            >
+              {PORTFOLIO_DESIGN_VERSIONS.map((version) => {
+                const selected = settings.designVersion === version;
+                return (
+                  <button
+                    key={version}
+                    type="button"
+                    aria-pressed={selected}
+                    className={`mc-design-option${selected ? " is-active" : ""}`}
+                    onClick={() => setDesignVersion(version)}
+                  >
+                    <span className="mc-design-option-top">
+                      <strong>
+                        {version.toUpperCase()} · {designs[version].name}
+                      </strong>
+                      {selected || version === DEFAULT_DESIGN ? (
+                        <em className="mc-design-badge">
+                          {selected ? "Selected" : "Default"}
+                        </em>
+                      ) : null}
+                    </span>
+                    <span>{designs[version].description}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="mc-design-preview-links">
+              <small>
+                {localOnly
+                  ? "Local preview only. Connect MongoDB to publish settings in production."
+                  : "Save preferences to publish the selected design live."}
+              </small>
+              <a
+                className="mc-design-preview-link"
+                href={`/?adminPreview=1&design=${settings.designVersion}`}
+                rel="noreferrer"
+                target="_blank"
+              >
+                Preview {settings.designVersion.toUpperCase()}
+                <FiExternalLink aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+
+          <section className="mc-branding" aria-label="Brand images">
+            <h2>Brand images</h2>
+            <p>
+              {localOnly
+                ? "Connect MongoDB to use the Media Library."
+                : "Upload images in Media, then pick one here and save preferences."}
+            </p>
+            {brandFields.map((key) => {
+              const { label, hint } = branding[key];
+              return (
+                <div key={key} className="mc-brand-row">
+                  <div className="mc-brand-swatch">
+                    {settings[key] ? (
+                      <Image
+                        src={settings[key]}
+                        unoptimized
+                        fill
+                        alt={label + " preview"}
+                      />
+                    ) : (
+                      <span>Default</span>
+                    )}
+                  </div>
+                  <div>
+                    <strong>{label}</strong>
+                    <small>{hint}</small>
+                  </div>
+                  <div className="mc-brand-controls">
+                    <button
+                      type="button"
+                      className="mc-btn sm"
+                      disabled={localOnly}
+                      aria-label={"Choose " + label}
+                      onClick={() => setPicker(key)}
+                    >
+                      Choose
+                    </button>
+                    {settings[key] && (
+                      <button
+                        type="button"
+                        className="mc-btn sm"
+                        aria-label={"Reset " + label}
+                        onClick={() =>
+                          setSettings((value) => ({ ...value, [key]: "" }))
+                        }
+                      >
+                        Reset
+                      </button>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </section>
           <label>
             Resume URL
             <div className="mc-input-with-btn">
@@ -259,7 +421,7 @@ export function SettingsManager({
               />
               <button
                 className="mc-btn sm"
-                onClick={() => setResumePickerOpen(true)}
+                onClick={() => setPicker("resumeUrl")}
                 type="button"
               >
                 <FiFile aria-hidden="true" /> Pick PDF
@@ -330,7 +492,8 @@ export function SettingsManager({
               </span>
               <span className="mc-accent-status">
                 <i style={{ background: colorPickerValue }} />
-                Active accent
+                {settings.designVersion.toUpperCase()} ·{" "}
+                {designs[settings.designVersion].name}
               </span>
             </div>
             <div className="mc-accent-code">
@@ -342,13 +505,18 @@ export function SettingsManager({
       </div>
 
       <MediaPickerModal
-        filter="resume"
-        onClose={() => setResumePickerOpen(false)}
-        onSelect={(asset) =>
-          setSettings((value) => ({ ...value, resumeUrl: asset.url }))
+        filter={picker === "resumeUrl" ? "resume" : "image"}
+        onClose={() => setPicker(null)}
+        onSelect={(asset) => {
+          if (picker)
+            setSettings((value) => ({ ...value, [picker]: asset.url }));
+        }}
+        open={picker !== null}
+        title={
+          picker && picker !== "resumeUrl"
+            ? "Choose " + branding[picker].label
+            : "Choose Resume PDF"
         }
-        open={resumePickerOpen}
-        title="Choose Resume PDF"
       />
     </section>
   );

@@ -6,7 +6,7 @@ import type { ContentKey } from "@/lib/cms/types";
 
 export type PreviewDevice = "desktop" | "tablet" | "mobile";
 
-export const PREVIEW_ANCHOR: Partial<Record<ContentKey, string>> = {
+const PREVIEW_ANCHOR: Partial<Record<ContentKey, string>> = {
   hero: "home",
   experience: "work",
   education: "work",
@@ -15,6 +15,34 @@ export const PREVIEW_ANCHOR: Partial<Record<ContentKey, string>> = {
   certifications: "achievements",
   contact: "contact",
 };
+
+export function previewAnchor(key: ContentKey, sky: boolean) {
+  if (sky && key !== "hero" && key !== "projects" && key !== "contact")
+    return "about";
+  return PREVIEW_ANCHOR[key] ?? "home";
+}
+
+function navigate(
+  doc: Document | null | undefined,
+  key: ContentKey,
+  sky: boolean,
+  behavior: ScrollBehavior,
+) {
+  const element = doc?.getElementById(previewAnchor(key, sky));
+  if (!doc || !element) return;
+  if (sky && element.id === "about") {
+    element.dataset.preview = key;
+    doc.dispatchEvent(new CustomEvent("sky-preview"));
+  }
+  const target =
+    sky && element.id === "about" && key !== "about"
+      ? (element.querySelector(".library") ?? element)
+      : element;
+  target.scrollIntoView({
+    behavior,
+    block: target === element ? "start" : "center",
+  });
+}
 
 const PREVIEW_SECTIONS: Array<{ id: string; key: ContentKey }> = [
   { id: "home", key: "hero" },
@@ -27,12 +55,14 @@ const PREVIEW_SECTIONS: Array<{ id: string; key: ContentKey }> = [
 
 export function LivePreviewFrame({
   active,
+  sky,
   activeLabel,
   device,
   version,
   onSectionChange,
 }: {
   active: ContentKey;
+  sky: boolean;
   activeLabel: string;
   device: PreviewDevice;
   version: number;
@@ -42,16 +72,15 @@ export function LivePreviewFrame({
   const cleanupScrollRef = useRef<(() => void) | null>(null);
   const programmaticScrollUntilRef = useRef(0);
   const onSectionChangeRef = useRef(onSectionChange);
-  const anchor = PREVIEW_ANCHOR[active] ?? "home";
-  const anchorRef = useRef(anchor);
+  const activeRef = useRef(active);
 
   useEffect(() => {
     onSectionChangeRef.current = onSectionChange;
   }, [onSectionChange]);
 
   useEffect(() => {
-    anchorRef.current = anchor;
-  }, [anchor]);
+    activeRef.current = active;
+  }, [active]);
 
   useEffect(() => {
     return () => {
@@ -74,8 +103,25 @@ export function LivePreviewFrame({
         selected = section.key;
       }
     }
+    if (sky) {
+      const about = doc.getElementById("about");
+      const library = about?.querySelector(".library");
+      if (about && about.getBoundingClientRect().top <= marker) {
+        selected =
+          library && library.getBoundingClientRect().top <= marker
+            ? (about.dataset.activeKey as ContentKey) || "about"
+            : "about";
+      }
+      const footer = doc.getElementById("contact");
+      if (
+        footer &&
+        (footer.getBoundingClientRect().top <= marker ||
+          win.scrollY + win.innerHeight >= doc.documentElement.scrollHeight - 2)
+      )
+        selected = "contact";
+    }
     onSectionChangeRef.current(selected);
-  }, []);
+  }, [sky]);
 
   const attachScrollSync = () => {
     cleanupScrollRef.current?.();
@@ -97,18 +143,22 @@ export function LivePreviewFrame({
   useEffect(() => {
     const navigatePreview = (event: Event) => {
       const target = (event as CustomEvent<ContentKey>).detail;
-      const element = frameRef.current?.contentDocument?.getElementById(
-        PREVIEW_ANCHOR[target] ?? "home",
-      );
-      if (element) {
+      const sectionId = previewAnchor(target, sky);
+      const win = frameRef.current?.contentWindow as
+        | (Window & { __portfolioJumpToSection?: (id: string) => void })
+        | null;
+      if (win?.__portfolioJumpToSection) {
         programmaticScrollUntilRef.current = performance.now() + 700;
-        element.scrollIntoView({ behavior: "smooth", block: "start" });
+        win.__portfolioJumpToSection(sectionId);
+        return;
       }
+      programmaticScrollUntilRef.current = performance.now() + 700;
+      navigate(frameRef.current?.contentDocument, target, sky, "smooth");
     };
     window.addEventListener("portfolio-preview-navigate", navigatePreview);
     return () =>
       window.removeEventListener("portfolio-preview-navigate", navigatePreview);
-  }, []);
+  }, [sky]);
 
   return (
     <div className={`mc-real-canvas ${device}`}>
@@ -116,13 +166,13 @@ export function LivePreviewFrame({
         key={`${device}-${version}`}
         onLoad={() => {
           programmaticScrollUntilRef.current = performance.now() + 500;
-          frameRef.current?.contentDocument
-            ?.getElementById(anchorRef.current)
-            ?.scrollIntoView({ behavior: "auto", block: "start" });
           requestAnimationFrame(() => {
-            frameRef.current?.contentDocument
-              ?.getElementById(anchorRef.current)
-              ?.scrollIntoView({ behavior: "auto", block: "start" });
+            navigate(
+              frameRef.current?.contentDocument,
+              activeRef.current,
+              sky,
+              "instant",
+            );
             attachScrollSync();
           });
         }}

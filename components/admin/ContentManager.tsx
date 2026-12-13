@@ -16,7 +16,7 @@ import {
 import { ContentFormEditor } from "@/components/admin/content/ContentFormEditor";
 import {
   LivePreviewFrame,
-  PREVIEW_ANCHOR,
+  previewAnchor,
   type PreviewDevice,
 } from "@/components/admin/content/LivePreviewFrame";
 import { AdminNotice } from "@/components/admin/ui/AdminNotice";
@@ -34,7 +34,7 @@ import { isPlainRecord } from "@/lib/validation/shared";
 
 const labels: Record<ContentKey, string> = {
   hero: "Hero",
-  about: "About",
+  about: "About (V3)",
   experience: "Journey",
   projects: "Projects",
   skills: "Tech Stack",
@@ -43,8 +43,7 @@ const labels: Record<ContentKey, string> = {
   contact: "Contact",
 };
 
-const manageableKeys = CONTENT_KEYS.filter((key) => key !== "about");
-const singletons = new Set<ContentKey>(["hero", "contact"]);
+
 
 type Item = Record<string, unknown>;
 type EditorMode = "form" | "json";
@@ -82,9 +81,12 @@ function sectionTitle(data: unknown, key: ContentKey): string {
 
 export function ContentManager({
   initialContent,
+  sky,
 }: {
+  sky: boolean;
   initialContent: PortfolioContent;
 }) {
+  const manageableKeys = CONTENT_KEYS.filter((item) => sky || item !== "about");
   const [content, setContent] = useState(initialContent);
   const [key, setKey] = useState<ContentKey>("hero");
   const [editor, setEditor] = useState<EditorState | null>(null);
@@ -106,7 +108,7 @@ export function ContentManager({
   }, [editor]);
 
   const current = content[key];
-  const isSingleton = singletons.has(key);
+  const isSingleton = !Array.isArray(current);
   const items = useMemo(
     () => (Array.isArray(current) ? (current as Item[]) : []),
     [current],
@@ -181,7 +183,10 @@ export function ContentManager({
       try {
         data = JSON.parse(editor.json);
       } catch {
-        setStatus({ tone: "error", text: "Fix the JSON syntax before saving." });
+        setStatus({
+          tone: "error",
+          text: "Fix the JSON syntax before saving.",
+        });
         return;
       }
     }
@@ -333,7 +338,9 @@ export function ContentManager({
         title="Edit the real portfolio."
       />
 
-      {status ? <AdminNotice tone={status.tone}>{status.text}</AdminNotice> : null}
+      {status ? (
+        <AdminNotice tone={status.tone}>{status.text}</AdminNotice>
+      ) : null}
 
       <div className="mc-canvas-shell">
         <aside className="mc-canvas-outline">
@@ -369,7 +376,7 @@ export function ContentManager({
               <span>Portfolio / {labels[key]}</span>
               <div className="mc-toolbar-live">
                 <span>Live</span>
-                <b>/{PREVIEW_ANCHOR[key] ?? "home"}</b>
+                <b>/{previewAnchor(key, sky)}</b>
               </div>
             </div>
             <div>
@@ -390,6 +397,7 @@ export function ContentManager({
 
           <div className="mc-canvas-frame">
             <LivePreviewFrame
+              sky={sky}
               active={key}
               activeLabel={labels[key]}
               device={device}
@@ -489,7 +497,11 @@ export function ContentManager({
               <b>{labels[key]}</b>
             </div>
             {editor ? (
-              <div className="mc-mode-tabs" role="tablist" aria-label="Editor mode">
+              <div
+                className="mc-mode-tabs"
+                role="tablist"
+                aria-label="Editor mode"
+              >
                 <button
                   aria-selected={editor.mode === "form"}
                   className={editor.mode === "form" ? "active" : ""}

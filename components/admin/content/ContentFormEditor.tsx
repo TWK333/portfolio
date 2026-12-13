@@ -68,6 +68,25 @@ export function ContentFormEditor({
           />
         ) : null}
 
+        {sectionKey === "about" && (
+          <>
+            <label className="mc-form-field">
+              <span>Heading</span>
+              <input
+                value={str(value, "title")}
+                onChange={(event) => setField("title", event.target.value)}
+              />
+            </label>
+            <label className="mc-form-field">
+              <span>Introduction</span>
+              <textarea
+                value={str(value, "body")}
+                onChange={(event) => setField("body", event.target.value)}
+              />
+            </label>
+          </>
+        )}
+
         {sectionKey === "contact" ? (
           <>
             <label className="mc-form-field">
@@ -194,9 +213,7 @@ export function ContentFormEditor({
       </div>
 
       <MediaPickerModal
-        filter={
-          picker?.kind === "field" ? picker.filter : "image"
-        }
+        filter={picker?.kind === "field" ? picker.filter : "image"}
         onClose={() => setPicker(null)}
         onSelect={(asset) => handleMediaSelected(asset.url)}
         open={picker !== null}
@@ -676,7 +693,10 @@ function SkillFields({
           <button
             className="mc-icon-btn"
             onClick={() =>
-              setField("items", [...items, { name: "New Skill", color: "#dfff4f" }])
+              setField("items", [
+                ...items,
+                { name: "New Skill", color: "#dfff4f" },
+              ])
             }
             title="Add skill"
             type="button"

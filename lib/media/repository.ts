@@ -1,5 +1,6 @@
 import "server-only";
 
+import { mediaReferences } from "./references";
 import { GridFSBucket, ObjectId } from "mongodb";
 
 import { getDatabase, isDatabaseConfigured } from "@/lib/db/mongodb";
@@ -44,15 +45,16 @@ export async function listMediaAssets(limit = 200): Promise<MediaAsset[]> {
   if (!isDatabaseConfigured()) return [];
 
   const db = await getDatabase();
-  const files = await db
+  const [refs,files] = await Promise.all([mediaReferences(),db
     .collection("media.files")
     .find({})
     .sort({ uploadDate: -1 })
     .limit(limit)
-    .toArray();
+    .toArray()]);
 
   return files.map((file) => ({
     id: String(file._id),
+    usedBy: [...(refs.get(String(file._id)) ?? [])],
     filename: String(file.filename ?? "asset"),
     contentType:
       typeof file.metadata?.contentType === "string"

@@ -39,16 +39,6 @@ export function MotionController() {
           delay: 0.28,
         });
 
-        // Animate yPercent so pointer parallax on y never overwrites the float tween.
-        gsap.to(".floaty", {
-          yPercent: -4,
-          rotation: 1.15,
-          duration: 3.2,
-          repeat: -1,
-          yoyo: true,
-          ease: "sine.inOut",
-        });
-
         gsap.to(".orb", {
           x: "54vw",
           y: "32vh",
@@ -102,23 +92,7 @@ export function MotionController() {
         ScrollTrigger.refresh();
       });
 
-      const portrait = document.querySelector<HTMLElement>(".v3-portrait");
-      const moveX = portrait
-        ? gsap.quickTo(portrait, "x", { duration: 0.7, ease: "power3.out" })
-        : null;
-      const moveY = portrait
-        ? gsap.quickTo(portrait, "y", { duration: 0.7, ease: "power3.out" })
-        : null;
-
-      const onPointerMove = (event: PointerEvent) => {
-        if (!moveX || !moveY) return;
-        moveX((event.clientX / window.innerWidth - 0.5) * 16);
-        moveY((event.clientY / window.innerHeight - 0.5) * 16);
-      };
-
-      window.addEventListener("pointermove", onPointerMove, { passive: true });
       cleanup = () => {
-        window.removeEventListener("pointermove", onPointerMove);
         context.revert();
       };
     }

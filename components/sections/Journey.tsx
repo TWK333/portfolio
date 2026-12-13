@@ -1,3 +1,4 @@
+import { ordered } from "@/lib/cms/presentation";
 import type { CSSProperties } from "react";
 
 import { AnimatedReveal } from "@/components/ui/AnimatedReveal";
@@ -11,9 +12,8 @@ export function Journey({
   experience: PortfolioContent["experience"];
   education: PortfolioContent["education"];
 }) {
-  const sortedExperience = [...experience].sort((a, b) => a.order - b.order);
-  const sortedEducation = [...education]
-    .sort((a, b) => a.order - b.order)
+  const sortedExperience = ordered(experience);
+  const sortedEducation = ordered(education)
     .map((item) => ({
       ...item,
       type: "Education",

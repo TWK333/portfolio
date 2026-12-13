@@ -48,3 +48,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Development-only settings when MongoDB is not configured
+/.portfolio-local/

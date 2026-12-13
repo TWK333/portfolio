@@ -54,8 +54,8 @@ async function readHiddenPassword(promptText) {
 
 const password = await readHiddenPassword("Admin password: ");
 
-if (password.length < 12) {
-  throw new Error("Use an admin password with at least 12 characters.");
+if (!password) {
+  throw new Error("Enter a non-empty admin password.");
 }
 
 const salt = randomBytes(16);

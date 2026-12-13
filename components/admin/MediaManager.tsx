@@ -1,5 +1,6 @@
 "use client";
 
+import { prepareUpload } from "@/lib/media/prepare-upload";
 import { useMemo, useRef, useState, type DragEvent, type FormEvent } from "react";
 import Image from "next/image";
 import {
@@ -107,7 +108,7 @@ export function MediaManager({
 
     try {
       const formData = new FormData();
-      formData.set("file", chosenFile);
+      formData.set("file", await prepareUpload(chosenFile));
       formData.set("kind", uploadKind);
 
       const response = await adminFetch("/api/admin/media", {
@@ -118,7 +119,12 @@ export function MediaManager({
       if (!response.ok) {
         setStatus({
           tone: "error",
-          text: await readApiError(response, "Upload failed."),
+          text: await readApiError(
+            response,
+            response.status === 413
+              ? "File exceeds the hosting upload limit. Try a smaller file."
+              : "Upload failed.",
+          ),
         });
         return;
       }
@@ -128,8 +134,8 @@ export function MediaManager({
       resetUploadForm();
       setUploadOpen(false);
       setStatus({ tone: "success", text: "Asset uploaded and ready to use." });
-    } catch {
-      setStatus({ tone: "error", text: "Network error while uploading asset." });
+    } catch (error) {
+      setStatus({ tone: "error", text: error instanceof Error ? error.message : "Could not upload this asset." });
     } finally {
       setUploading(false);
     }
@@ -147,6 +153,8 @@ export function MediaManager({
       });
 
       if (!response.ok) {
+        setPendingDelete(null);
+        setSelectedId(null);
         setStatus({
           tone: "error",
           text: await readApiError(response, "Asset could not be deleted."),
@@ -272,7 +280,7 @@ export function MediaManager({
           >
             <FiUpload aria-hidden="true" />
             <b>Drop a file here or browse</b>
-            <span>Images up to 8MB. Resume PDFs up to 12MB.</span>
+            <span>Still images up to 8 MiB → WebP, max 2560 px. PDFs up to 12 MiB, subject to hosting limits.</span>
             <input
               accept={uploadKind === "resume" ? RESUME_ACCEPT : IMAGE_ACCEPT}
               id="media-file"
@@ -301,7 +309,7 @@ export function MediaManager({
               }
               value={uploadKind}
             >
-              <option value="image">Project image</option>
+              <option value="image">Project or brand image</option>
               <option value="avatar">Avatar</option>
               <option value="resume">Resume PDF</option>
             </select>
@@ -319,6 +327,7 @@ export function MediaManager({
             </span>
           </p>
 
+          {status?.tone==="error" && <AdminNotice tone="error">{status.text}</AdminNotice>}
           <button className="mc-btn primary" disabled={uploading} type="submit">
             {uploading ? "Uploading…" : "Upload asset"}
           </button>
@@ -362,6 +371,7 @@ export function MediaManager({
               : ""}
           </p>
 
+          {!!selected.usedBy?.length && <p>In use by {selected.usedBy.join(", ")}. Replace it there before deleting.</p>}
           <button onClick={() => void copyUrl(selected.url)} type="button">
             <FiCopy aria-hidden="true" /> Copy URL
           </button>
@@ -370,6 +380,7 @@ export function MediaManager({
           </a>
           <button
             className="danger"
+            disabled={!!selected.usedBy?.length}
             onClick={() => setPendingDelete(selected)}
             type="button"
           >
@@ -381,7 +392,7 @@ export function MediaManager({
       <ConfirmDialog
         busy={deleting}
         confirmLabel="Delete asset"
-        description={`Permanently delete "${pendingDelete?.filename ?? ""}"? Any public section referencing this URL will stop loading it.`}
+        description={`Permanently delete "${pendingDelete?.filename ?? ""}"? Files referenced by saved content or settings cannot be deleted.`}
         onCancel={() => setPendingDelete(null)}
         onConfirm={() => void confirmRemove()}
         open={pendingDelete !== null}

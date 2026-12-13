@@ -78,8 +78,28 @@ test("MongoDB persistence supports analytics, CMS, settings, sessions, and GridF
       false,
     );
 
-    await saveSiteSettings({ ...defaultSiteSettings, seoTitle: "Persisted SEO" });
-    assert.equal((await getSiteSettings()).seoTitle, "Persisted SEO");
+    assert.equal((await getSiteSettings()).designVersion, "v3");
+    for (const designVersion of ["v2", "v1", "v3"] as const) {
+      await saveSiteSettings({
+        ...defaultSiteSettings,
+        designVersion,
+        seoTitle: "Persisted SEO",
+      });
+      const persistedSettings = await getSiteSettings();
+      assert.equal(persistedSettings.seoTitle, "Persisted SEO");
+      assert.equal(persistedSettings.designVersion, designVersion);
+    }
+    const settings = (await getDatabase()).collection("settings");
+    await settings.updateOne(
+      { key: "site" },
+      { $unset: { "data.designVersion": 1 } },
+    );
+    assert.equal((await getSiteSettings()).designVersion, "v3");
+    await settings.updateOne(
+      { key: "site" },
+      { $set: { "data.designVersion": "unknown" } },
+    );
+    assert.equal((await getSiteSettings()).designVersion, "v3");
 
     const expiresAt = new Date(Date.now() + 60_000);
     const session = {
@@ -116,7 +136,8 @@ test("MongoDB persistence supports analytics, CMS, settings, sessions, and GridF
               visitorId: "22222222-2222-4222-8222-222222222222",
               timestamp: now,
               path: "/",
-              referrer: "https://www.linkedin.com/in/private-profile?token=secret",
+              referrer:
+                "https://www.linkedin.com/in/private-profile?token=secret",
               utmSource: "linkedin",
             },
             {

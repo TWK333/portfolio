@@ -1,3 +1,4 @@
+import { mediaReferences } from "@/lib/media/references";
 import { NextResponse } from "next/server";
 
 import { requireAdminSession, requireDatabase } from "@/lib/http/api";
@@ -21,6 +22,12 @@ export async function DELETE(
   }
 
   try {
+    const refs = (await mediaReferences()).get(id.toHexString());
+    if (refs?.size)
+      return NextResponse.json(
+        { error: "Replace this file first in " + [...refs].join(", ") + "." },
+        { status: 409 },
+      );
     const bucket = await getMediaBucket();
     await bucket.delete(id);
     return new NextResponse(null, { status: 204 });

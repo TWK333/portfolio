@@ -1,16 +1,46 @@
 "use client";
 
+import { ordered } from "@/lib/cms/presentation";
 import type { CSSProperties, PointerEvent } from "react";
 import Image from "next/image";
 import type { IconType } from "react-icons";
-import { FaDatabase, FaPenRuler } from "react-icons/fa6";
+import { FaAws, FaDatabase, FaPenRuler, FaScissors } from "react-icons/fa6";
 import {
+  SiAntdesign,
+  SiApacheecharts,
   SiClaudecode,
   SiCursor,
+  SiGin,
+  SiGithub,
+  SiGithubactions,
+  SiGitlab,
+  SiGo,
+  SiGooglebigquery,
+  SiHtml5,
+  SiLinux,
   SiModelcontextprotocol,
+  SiRedis,
+  SiSass,
+  SiSocketdotio,
+  SiTypeorm,
   SiVmware,
+  SiVuedotjs,
+  SiWebpack,
 } from "react-icons/si";
-import { TbBraces, TbBrandOpenai, TbSparkles } from "react-icons/tb";
+import {
+  TbApi,
+  TbBolt,
+  TbBox,
+  TbBraces,
+  TbBrain,
+  TbBrandOpenai,
+  TbDeviceMobile,
+  TbMessageCode,
+  TbPalette,
+  TbRocket,
+  TbSparkles,
+  TbUsersGroup,
+} from "react-icons/tb";
 
 import { AnimatedReveal } from "@/components/ui/AnimatedReveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -21,15 +51,43 @@ import type { PortfolioContent } from "@/lib/cms/types";
  * `public/tech-icons/`, keeping the client bundle lean.
  */
 const techIcons: Record<string, IconType> = {
+  "Go (Golang)": SiGo,
   SQL: FaDatabase,
+  HTML5: SiHtml5,
+  "CSS3/SCSS": SiSass,
+  "Vue 3": SiVuedotjs,
+  UmiJS: TbBox,
+  ECharts: SiApacheecharts,
+  WebSockets: SiSocketdotio,
+  "Tea-Design": TbPalette,
+  "Ant Design": SiAntdesign,
+  Rspack: TbBolt,
+  Webpack: SiWebpack,
+  Taro: TbDeviceMobile,
+  Gin: SiGin,
+  Redis: SiRedis,
+  "Google BigQuery": SiGooglebigquery,
+  TypeORM: SiTypeorm,
+  "Linux/Ubuntu": SiLinux,
+  "AWS S3": FaAws,
+  "CI/CD": SiGithubactions,
+  GitHub: SiGithub,
+  GitLab: SiGitlab,
+  "RESTful APIs": TbApi,
+  Rembg: FaScissors,
+  "Agile/Scrum": TbUsersGroup,
   "Axure RP": FaPenRuler,
   VMware: SiVmware,
+  "AI Native": TbBrain,
+  MCP: SiModelcontextprotocol,
+  "Skills & Rules": TbBraces,
+  Rules: TbBraces,
+  Skills: TbSparkles,
   Cursor: SiCursor,
   Codex: TbBrandOpenai,
   "Claude Code": SiClaudecode,
-  MCP: SiModelcontextprotocol,
-  Rules: TbBraces,
-  Skills: TbSparkles,
+  Antigravity: TbRocket,
+  "Prompt Engineering": TbMessageCode,
 };
 
 const techLogoPaths: Record<string, string> = {
@@ -44,6 +102,7 @@ const techLogoPaths: Record<string, string> = {
   "Tailwind CSS": "/tech-icons/tailwindcss.svg",
   "Material UI": "/tech-icons/materialui.svg",
   Redux: "/tech-icons/redux.svg",
+  "Redux Toolkit": "/tech-icons/redux.svg",
   "React Native": "/tech-icons/react.svg",
   Expo: "/tech-icons/expo.svg",
   Ionic: "/tech-icons/ionic.svg",
@@ -55,6 +114,8 @@ const techLogoPaths: Record<string, string> = {
   MySQL: "/tech-icons/mysql.svg",
   SQLite: "/tech-icons/sqlite.svg",
   "Oracle Cloud": "/tech-icons/oracle.svg",
+  "Oracle Cloud (OCI)": "/tech-icons/oracle.svg",
+  "Google Cloud": "/tech-icons/googlecloud.svg",
   "Cloud Vision": "/tech-icons/googlecloud.svg",
   pandas: "/tech-icons/pandas.svg",
   NumPy: "/tech-icons/numpy.svg",
@@ -77,7 +138,7 @@ const techGroupStyles: Record<
   },
   Frontend: {
     cardClassName: "stack-row--frontend",
-    chipMin: "150px",
+    chipMin: "140px",
   },
   Mobile: {
     cardClassName: "stack-row--mobile",
@@ -85,19 +146,35 @@ const techGroupStyles: Record<
   },
   Backend: {
     cardClassName: "stack-row--backend",
-    chipMin: "140px",
+    chipMin: "144px",
+  },
+  "Backend & Databases": {
+    cardClassName: "stack-row--backend",
+    chipMin: "144px",
   },
   "Data & Cloud": {
     cardClassName: "stack-row--data",
     chipMin: "144px",
   },
+  "Cloud & DevOps": {
+    cardClassName: "stack-row--data",
+    chipMin: "148px",
+  },
   Workflow: {
+    cardClassName: "stack-row--workflow",
+    chipMin: "138px",
+  },
+  "Engineering & Tools": {
     cardClassName: "stack-row--workflow",
     chipMin: "138px",
   },
   "AI-assisted Engineering": {
     cardClassName: "stack-row--ai",
-    chipMin: "136px",
+    chipMin: "140px",
+  },
+  "AI & Agentic Engineering": {
+    cardClassName: "stack-row--ai",
+    chipMin: "140px",
   },
 };
 
@@ -123,7 +200,7 @@ export function TechStack({
 }: {
   techStack: PortfolioContent["skills"];
 }) {
-  const sortedGroups = [...techStack].sort((a, b) => a.order - b.order);
+  const sortedGroups = ordered(techStack);
 
   return (
     <section

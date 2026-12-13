@@ -3,6 +3,8 @@ import {
   Bricolage_Grotesque,
   IBM_Plex_Mono,
   Instrument_Sans,
+  Open_Sans,
+  Roboto,
 } from "next/font/google";
 import type { CSSProperties } from "react";
 
@@ -14,6 +16,7 @@ const displayFont = Bricolage_Grotesque({
   subsets: ["latin"],
   weight: ["600", "700", "800"],
   variable: "--font-display",
+  preload: false,
   display: "swap",
 });
 
@@ -21,6 +24,7 @@ const sansFont = Instrument_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-sans",
+  preload: false,
   display: "swap",
 });
 
@@ -28,12 +32,31 @@ const monoFont = IBM_Plex_Mono({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
   variable: "--font-mono",
+  preload: false,
+  display: "swap",
+});
+
+const monographHeadFont = Roboto({
+  subsets: ["latin"],
+  weight: "variable",
+  preload: false,
+  variable: "--font-monograph-head",
+  display: "swap",
+});
+
+const monographBodyFont = Open_Sans({
+  subsets: ["latin"],
+  weight: "variable",
+  style: ["normal", "italic"],
+  preload: false,
+  variable: "--font-monograph-body",
   display: "swap",
 });
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getCachedSiteSettings();
   return {
+    ...(settings.faviconUrl ? {icons:{icon:settings.faviconUrl,apple:settings.faviconUrl}} : {}),
     title: settings.seoTitle,
     description: settings.seoDescription,
     keywords: settings.keywords,
@@ -49,7 +72,7 @@ export default async function RootLayout({
   return (
     <html
       lang="en"
-      className={`${displayFont.variable} ${sansFont.variable} ${monoFont.variable}`}
+      className={`${displayFont.variable} ${sansFont.variable} ${monoFont.variable} ${monographHeadFont.variable} ${monographBodyFont.variable}`}
       suppressHydrationWarning
       data-scroll-behavior="smooth"
       style={{ "--theme-accent": settings.themeAccent } as CSSProperties}

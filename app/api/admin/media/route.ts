@@ -1,3 +1,4 @@
+import { optimizeImage } from "@/lib/media/optimize";
 import { NextResponse } from "next/server";
 
 import { requireAdminSession, requireDatabase } from "@/lib/http/api";
@@ -80,13 +81,26 @@ export async function POST(request: Request) {
     );
   }
 
+  let payload = {
+    buffer: buffer as Buffer,
+    filename: file.name,
+    contentType: file.type,
+  };
+  if (kind !== "resume") {
+    try {
+      payload = await optimizeImage(buffer, file.name);
+    } catch {
+      return NextResponse.json(
+        { error: "Choose a valid still image up to 50 megapixels." },
+        { status: 415 },
+      );
+    }
+  }
   try {
     const asset = await uploadMediaAsset({
-      buffer,
-      filename: file.name,
-      contentType: file.type,
+      ...payload,
       kind,
-      size: file.size,
+      size: payload.buffer.length,
     });
     return NextResponse.json(asset, { status: 201 });
   } catch (error) {

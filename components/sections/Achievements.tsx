@@ -1,3 +1,4 @@
+import { ordered } from "@/lib/cms/presentation";
 import { FiArrowUpRight } from "react-icons/fi";
 
 import { AnimatedReveal } from "@/components/ui/AnimatedReveal";
@@ -9,7 +10,7 @@ export function Achievements({
 }: {
   achievements: PortfolioContent["certifications"];
 }) {
-  const sortedAchievements = [...achievements].sort((a, b) => a.order - b.order);
+  const sortedAchievements = ordered(achievements);
 
   return (
     <section

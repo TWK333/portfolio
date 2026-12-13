@@ -3,12 +3,12 @@ import "server-only";
 import { randomUUID } from "node:crypto";
 import { cache } from "react";
 
+import { ordered } from "@/lib/cms/presentation";
 import { defaultPortfolioContent } from "@/lib/cms/defaults";
 import {
   CONTENT_KEYS,
   type CollectionContentKey,
   type ContentKey,
-  type Identified,
   type PortfolioContent,
 } from "@/lib/cms/types";
 import {
@@ -17,18 +17,14 @@ import {
   isDatabaseConfigured,
 } from "@/lib/db/mongodb";
 
-function sortByOrder<T extends Identified>(items: T[]): T[] {
-  return [...items].sort((a, b) => a.order - b.order);
-}
-
 function normalizePortfolioContent(content: PortfolioContent): PortfolioContent {
   return {
     ...content,
-    experience: sortByOrder(content.experience),
-    projects: sortByOrder(content.projects),
-    skills: sortByOrder(content.skills),
-    education: sortByOrder(content.education),
-    certifications: sortByOrder(content.certifications),
+    experience: ordered(content.experience),
+    projects: ordered(content.projects),
+    skills: ordered(content.skills),
+    education: ordered(content.education),
+    certifications: ordered(content.certifications),
   };
 }
 

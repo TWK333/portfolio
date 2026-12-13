@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { FiMenu, FiX } from "react-icons/fi";
 
@@ -14,9 +15,9 @@ const navigation = [
 ] as const;
 
 export function SiteHeader({
-  brandName = "Tang Wai Kit",
+  brandName = "Tang Wai Kit", logoUrl,
 }: {
-  brandName?: string;
+  brandName?: string; logoUrl?:string;
 }) {
   const [activeId, setActiveId] = useState<string>("");
   const [menuOpen, setMenuOpen] = useState(false);
@@ -84,7 +85,7 @@ export function SiteHeader({
           setMenuOpen(false);
         }}
       >
-        {brandName}
+        {logoUrl ? <Image src={logoUrl} width={88} height={32} style={{height:32,objectFit:"contain"}} unoptimized alt={brandName} /> : brandName}
       </a>
 
       <nav className="nav-links" aria-label="Primary navigation">

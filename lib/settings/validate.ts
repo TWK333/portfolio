@@ -1,6 +1,11 @@
+import { brandImagePath } from "@/lib/media/branding";
 import { z } from "zod";
 
-import type { SiteSettings } from "@/lib/settings/types";
+import {
+  DEFAULT_DESIGN,
+  PORTFOLIO_DESIGN_VERSIONS,
+  type SiteSettings,
+} from "@/lib/settings/types";
 import {
   formatZodError,
   hexColorSchema,
@@ -20,7 +25,14 @@ const metaTagsSchema = z
     "Custom meta tag keys must be 1–80 safe characters without dots or $ prefixes.",
   );
 
+const brandAsset = z
+  .union([z.literal(""), z.string().regex(brandImagePath)])
+  .default("");
 export const siteSettingsSchema = z.strictObject({
+  logoUrl: brandAsset,
+  faviconUrl: brandAsset,
+  skyBackgroundUrl: brandAsset,
+  designVersion: z.enum(PORTFOLIO_DESIGN_VERSIONS).default(DEFAULT_DESIGN),
   seoTitle: safeTextSchema(120),
   seoDescription: safeTextSchema(320),
   keywords: z.array(safeTextSchema(60)).max(30),

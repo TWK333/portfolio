@@ -1,3 +1,6 @@
+import { missingBrandImages } from "@/lib/media/references";
+import { brandFields } from "@/lib/media/branding";
+import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
 
 import {
@@ -5,7 +8,11 @@ import {
   requireAdminSession,
   requireDatabase,
 } from "@/lib/http/api";
-import { getSiteSettings, saveSiteSettings } from "@/lib/settings/repository";
+import {
+  getSiteSettings,
+  saveSiteSettings,
+  usesLocalSettings,
+} from "@/lib/settings/repository";
 import { parseSettings } from "@/lib/settings/validate";
 
 export const runtime = "nodejs";
@@ -30,7 +37,7 @@ export async function PUT(request: Request) {
   if (auth.response) return auth.response;
 
   const dbError = requireDatabase();
-  if (dbError) return dbError;
+  if (dbError && !usesLocalSettings()) return dbError;
 
   const body = await parseJsonBody<{ data?: unknown }>(request);
   const parsed = parseSettings(body?.data);
@@ -39,7 +46,23 @@ export async function PUT(request: Request) {
   }
 
   try {
-    return NextResponse.json(await saveSiteSettings(parsed.data));
+    const missing = usesLocalSettings()
+      ? brandFields.filter((key) => parsed.data[key])
+      : await missingBrandImages(parsed.data);
+    if (missing.length)
+      return NextResponse.json(
+        {
+          error:
+            "Choose an existing image in Media or restore the default for " +
+            missing.join(", ") +
+            ".",
+        },
+        { status: 400 },
+      );
+    const saved = await saveSiteSettings(parsed.data);
+    revalidatePath("/", "layout");
+    revalidatePath("/admin/settings");
+    return NextResponse.json(saved);
   } catch (error) {
     console.error("[settings] Failed to save settings:", error);
     return NextResponse.json(

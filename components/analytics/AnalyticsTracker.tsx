@@ -54,10 +54,8 @@ function getOrCreateId(storage: Storage | null, key: string): string {
   }
 }
 
-export function AnalyticsTracker({ enabled }: { enabled: boolean }) {
+export function AnalyticsTracker() {
   useEffect(() => {
-    if (!enabled) return;
-
     const visitorId = getOrCreateId(
       typeof localStorage !== "undefined" ? localStorage : null,
       VISITOR_KEY,
@@ -254,7 +252,7 @@ export function AnalyticsTracker({ enabled }: { enabled: boolean }) {
       enteredAt.clear();
       flush(true);
     };
-  }, [enabled]);
+  }, []);
 
   return null;
 }

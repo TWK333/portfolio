@@ -1,6 +1,5 @@
-import Image from "next/image";
-
 import { AnimatedReveal } from "@/components/ui/AnimatedReveal";
+import ProfileCard from "@/components/ui/ProfileCard";
 import type { PortfolioContent } from "@/lib/cms/types";
 
 function getInitials(name: string): string {
@@ -60,18 +59,24 @@ export function Hero({ data }: { data: PortfolioContent["hero"] }) {
           </div>
 
           <aside className="v3-side" aria-label="Current profile">
-            <AnimatedReveal
-              className={`v3-portrait floaty${data.avatarUrl ? " has-photo" : ""}`}
-            >
-              {data.avatarUrl ? (
-                <Image
-                  alt={`${data.name} portrait`}
-                  fill
-                  sizes="(max-width: 760px) 100vw, 380px"
-                  src={data.avatarUrl}
-                  unoptimized
-                />
-              ) : (
+            <AnimatedReveal className="v3-portrait-slot">
+              <ProfileCard
+                avatarUrl={data.avatarUrl}
+                avatarAlt={`${data.name} portrait`}
+                name=""
+                title=""
+                showUserInfo={false}
+                theme="auto"
+                holo={0.8}
+                glare={0.5}
+                tiltStrength={12}
+                parallax={8}
+                radius={20}
+                enableTilt={true}
+                intro={true}
+                enableMobileTilt={false}
+                className="v3-profile-card"
+              >
                 <div className="v3-specimen" aria-hidden="true">
                   <div className="v3-specimen-top">
                     <span>SPECIMEN · 01</span>
@@ -86,7 +91,7 @@ export function Hero({ data }: { data: PortfolioContent["hero"] }) {
                     <span>FULL-STACK SYSTEMS</span>
                   </div>
                 </div>
-              )}
+              </ProfileCard>
             </AnimatedReveal>
 
             <AnimatedReveal className="v3-current">
