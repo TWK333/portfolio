@@ -1,4 +1,6 @@
 "use client";
+
+import { TechIcon } from "@/components/ui/TechIcon";
 import { useState, useEffect, type KeyboardEvent } from "react";
 import type { SkyProfile } from "@/lib/sky/data";
 import { Cable } from "./Artwork";
@@ -160,6 +162,7 @@ export function Profile({
                       aria-label={label}
                       data-tip={"year" in item ? undefined : label}
                       aria-pressed={i === index}
+                      aria-controls="entry"
                       onClick={() => select(i)}
                     >
                       {"year" in item ? (
@@ -183,10 +186,12 @@ export function Profile({
                   )}
                   {mode === 1 && skills[index] && (
                     <>
-                      <h3>{skills[index].title}</h3>
-                      <ul className="skills">
+                      <h3 id="toolkit-title">{skills[index].title}</h3>
+                      <ul className="tech-stickers" aria-labelledby="toolkit-title">
                         {skills[index].items.map((skill, i) => (
-                          <li key={i}>{skill}</li>
+                          <li key={i}>
+                            <TechIcon name={skill.name} color={skill.color} />
+                          </li>
                         ))}
                       </ul>
                     </>

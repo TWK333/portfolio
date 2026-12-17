@@ -1131,23 +1131,67 @@ html:has(.sky-portfolio) {
   margin-top: 0.75em;
   max-width: 52ch;
 }
-.sky-portfolio #entry .skills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.28em 0.62em;
-  list-style: none;
-  padding: 0;
-  margin: 1em 0 0;
-  font-size: clamp(17px, 1.42vw, 28px);
-  font-weight: 570;
-  letter-spacing: -0.03em;
+.sky-portfolio .selector.tool-keys {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, clamp(44px, 3.95vw, 70px)));
+  justify-content: flex-start;
+  gap: clamp(4px, 1vw, 18px);
 }
-.sky-portfolio .skills li:not(:last-child):after {
-  content: "✦";
-  margin-left: 0.8em;
-  color: #ff6417;
-  font-size: 0.68em;
+.sky-portfolio .selector.tool-keys button {
+  width: 100%;
+  min-height: 40px;
+}
+.sky-portfolio #entry #toolkit-title {
+  font-size: clamp(28px, 2.88vw, 50px);
+  text-wrap: balance;
+}
+.sky-portfolio .tech-stickers {
+  list-style: none;
+  margin: 0.68em -0.8em 0 -0.32em;
+  padding: 0;
+  font: 800 clamp(17px, 1.59vw, 29px)/1.04 var(--font-display), sans-serif;
+  color: #122e73;
+  letter-spacing: -0.048em;
+  text-wrap: balance;
+}
+.sky-portfolio dialog .tech-stickers {
+  font-size: 17px;
+  margin-bottom: 1.4em;
+}
+.sky-portfolio .tech-stickers li {
+  display: inline-block;
   vertical-align: middle;
+  margin: 0.55em 0.89em 0.55em 0.44em;
+  max-width: calc(100% - 1.33em);
+  filter: url(#sky-sticker);
+  rotate: -4deg;
+}
+.sky-portfolio .tech-stickers li:nth-child(3n+2) {
+  rotate: 4deg;
+}
+.sky-portfolio .tech-stickers li:nth-child(3n) {
+  rotate: -2deg;
+}
+.sky-portfolio .tech-stickers li:nth-child(5n) {
+  rotate: 2deg;
+}
+.sky-portfolio .tech-name {
+  gap: 0.24em;
+}
+.sky-portfolio .tech-symbol:not(.tech-abbreviation) {
+  background: transparent;
+}
+.sky-portfolio .tech-symbol img {
+  width: 100%;
+  height: 100%;
+}
+@media (max-width: 740px) {
+  .sky-portfolio .tech-stickers {
+    font-size: clamp(16px, 4.5vw, 22px);
+  }
+  .sky-portfolio dialog .tech-stickers {
+    font-size: 16px;
+  }
 }
 .sky-portfolio #entry .under {
   margin-top: 0.95em;
@@ -1664,8 +1708,7 @@ html:has(.sky-portfolio) {
   .sky-portfolio #entry h4 {
     font-size: 18px;
   }
-  .sky-portfolio #entry p,
-  .sky-portfolio #entry .skills {
+  .sky-portfolio #entry p {
     font-size: 17px;
   }
 }

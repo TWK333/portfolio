@@ -1343,6 +1343,10 @@ html body:has(.mg-shell)::before {
   overflow: visible;
 }
 
+.mg-monolith-canvas[data-artwork="wardrobe"] {
+  aspect-ratio: 3 / 2;
+}
+
 .mg-monolith-cover-img {
   position: absolute;
   inset: 0;
@@ -1758,6 +1762,8 @@ html body:has(.mg-shell)::before {
 }
 
 .mg-atlas-stage.is-ledger .mg-atlas-ledger {
+  align-content: safe center;
+  overflow-y: auto;
   opacity: 1;
   pointer-events: auto;
   transform: translateY(0);
@@ -1796,6 +1802,9 @@ html body:has(.mg-shell)::before {
 }
 
 .mg-ledger-entry p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.28em 1em;
   min-width: 0;
   overflow-wrap: break-word;
   font-family: var(--font-body);
@@ -1804,11 +1813,7 @@ html body:has(.mg-shell)::before {
   color: var(--text-muted);
 }
 
-.mg-ledger-entry p .mg-sep {
-  margin-inline: 3px;
-  color: var(--accent);
-  opacity: 0.5;
-}
+
 
 /* =========================================================================
    06 · HONOURS — VERIFIED CREDENTIALS BAY

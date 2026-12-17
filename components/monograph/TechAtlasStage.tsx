@@ -1,7 +1,8 @@
 "use client";
 
+import { TechIcon } from "@/components/ui/TechIcon";
+
 import {
-  Fragment,
   useEffect,
   useMemo,
   useRef,
@@ -587,7 +588,7 @@ export function TechAtlasStage({
                   <span className="mg-node-idx">
                     {String(index + 1).padStart(2, "0")}
                   </span>
-                  <span className="mg-node-label">{node.name}</span>
+                  <span className="mg-node-label"><TechIcon name={node.name} /></span>
                 </span>
               </div>
             );
@@ -608,10 +609,7 @@ export function TechAtlasStage({
               </div>
               <p>
                 {domain.nodes.map((node, idx) => (
-                  <Fragment key={`${domain.id}-tool-${node.name}-${idx}`}>
-                    {idx > 0 ? <span className="mg-sep"> / </span> : null}
-                    {node.name}
-                  </Fragment>
+                  <TechIcon key={`${domain.id}-tool-${node.name}-${idx}`} name={node.name} />
                 ))}
               </p>
             </div>

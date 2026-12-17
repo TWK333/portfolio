@@ -48,6 +48,13 @@ test("MongoDB persistence supports analytics, CMS, settings, sessions, and GridF
       8,
     );
 
+    const invoice = seeded.projects.find((project) => project.title === "IBetter")!;
+    const details = [{ heading: "Invoice editor", body: "A revised walkthrough." }];
+    await updateContentItem("projects", invoice.id, { details });
+    await updateContentItem("projects", invoice.id, { description: "New summary" });
+    const saved = (await getPortfolioContent()).projects.find((p) => p.id === invoice.id);
+    assert.deepEqual(saved?.details, details);
+
     await replaceContent("about", {
       title: "Updated",
       body: "Persisted content",

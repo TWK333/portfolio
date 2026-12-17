@@ -1112,7 +1112,7 @@ export function MonographPortfolio({
                   }
                 }}
               >
-                <div className="mg-monolith-canvas">
+                <div className="mg-monolith-canvas" data-artwork={project.artwork}>
                   {project.imageUrl ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img

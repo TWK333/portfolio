@@ -40,7 +40,7 @@ export type MonographProject = {
   title: string;
   brief: string;
   description: string;
-  points: string[];
+  details: ProjectItem["details"];
   stack: string[];
   artwork: MonographProjectArtwork;
   imageUrl: string;
@@ -329,90 +329,25 @@ function mapEducationStation(item: EducationItem): MonographStation {
   };
 }
 
-type ProjectPreset = {
-  category: string;
-  artwork: MonographProjectArtwork;
-  brief: string;
-  points: string[];
-};
-
-const PROJECT_PRESETS: Record<string, ProjectPreset> = {
-  portfolio: {
-    category: "Full-Stack Web · Custom CMS",
-    artwork: "generic",
-    brief:
-      "I built a custom CMS to publish projects, switch site designs, and track which sections visitors explore.",
-    points: [
-      "The admin editor saves content to MongoDB and shows the result in desktop, tablet, and mobile previews.",
-      "A media library and contact inbox keep uploaded assets and visitor messages in the same dashboard.",
-      "The analytics view tracks unique and returning visitors, daily traffic, and views by section.",
-      "V2 pairs a scroll-responsive WebGL landscape with a draggable Three.js badge that simulates cord tension.",
-    ],
-  },
-  wardrobe: {
-    category: "AI Mobile · Computer Vision",
-    artwork: "wardrobe",
-    brief:
-      "AI wardrobe app with Google Cloud Vision tagging, Rembg background stripping, Reanimated outfit collage canvas, and Dockerized NestJS on OCI.",
-    points: [
-      "Automated garment background removal and multi-attribute tagging pipeline combining Python (Rembg) with Google Cloud Vision.",
-      "Interactive gesture-driven outfit collage canvas built with Expo and React Native Reanimated.",
-      "Dockerized NestJS + PostgreSQL backend deployed on Oracle Cloud Infrastructure (OCI) with Open-Meteo weather forecasts and OneSignal push notifications.",
-    ],
-  },
-  metro: {
-    category: "Spatial Transit · Real-Time Web",
-    artwork: "metro",
-    brief:
-      "Real-time transit movement tracking, instant station lookup, and live route visibility engineered with FastAPI and lightweight client rendering.",
-    points: [
-      "Python and FastAPI backend serving route calculation, live line movement coordinates, and station search endpoints.",
-      "Lightweight JavaScript and HTML/CSS transit map interface focused on fast station lookup and clear corridor status.",
-      "Relational SQLite schema storing line topology, station connections, and schedule intervals.",
-    ],
-  },
-  blog: {
-    category: "Server-Rendered · Editorial CMS",
-    artwork: "blog",
-    brief:
-      "Server-rendered publishing platform featuring structured authoring flows, responsive layout craft, and clean relational content storage.",
-    points: [
-      "Server-rendered Laravel MVC architecture handling article authoring, publication workflows, and clean semantic routing.",
-      "Responsive reading and editorial layouts styled with Tailwind CSS across desktop and mobile screens.",
-      "Normalized MySQL database schema managing articles, authors, categories, and publishing states.",
-    ],
-  },
-};
-
-function resolveProjectPresetKey(item: ProjectItem): string | null {
-  const haystack = `${item.label} ${item.title}`.toLowerCase();
-  if (item.label.toLowerCase() === "portfolio") return "portfolio";
-  if (/wardrobe|wat2wear/.test(haystack)) return "wardrobe";
-  if (/metro|transit/.test(haystack)) return "metro";
-  if (/blog|highblog/.test(haystack)) return "blog";
-  return null;
-}
-
 function mapProjects(items: ProjectItem[]): MonographProject[] {
   const sorted = ordered(items);
 
   return sorted.map((item, index) => {
     const num = String(index + 1).padStart(2, "0");
-    const presetKey = resolveProjectPresetKey(item);
-    const preset = presetKey ? PROJECT_PRESETS[presetKey] : undefined;
+    const wardrobe = item.label.toUpperCase() === "WARDROBE";
     const stack = item.techStack.length > 0 ? item.techStack : ["TypeScript"];
 
     return {
       id: item.id,
       num,
-      category: preset?.category ?? item.label,
+      category: item.label,
       title: item.title,
-      brief: preset?.brief ?? item.description,
+      brief: item.description,
       description: item.description,
-      points: preset?.points ?? [],
+      details: item.details,
       stack,
-      artwork: preset?.artwork ?? "generic",
-      imageUrl: item.images[0] || (presetKey === "wardrobe" ? WARDROBE_COVER : ""),
+      artwork: wardrobe ? "wardrobe" : "generic",
+      imageUrl: item.images[0] || (wardrobe ? WARDROBE_COVER : ""),
       githubUrl: item.githubUrl,
       liveUrl: item.liveUrl,
     };

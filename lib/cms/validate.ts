@@ -69,6 +69,10 @@ const projectItemSchema = z.strictObject({
   title: safeTextSchema(180),
   label: safeTextSchema(60),
   description: safeTextSchema(5000),
+  details: z.array(z.strictObject({
+    heading: safeTextSchema(180, 1),
+    body: safeTextSchema(5000, 1),
+  })).max(12).optional(),
   techStack: z.array(safeTextSchema(500)).max(30),
   githubUrl: safeUrlSchema(),
   liveUrl: safeUrlSchema(),

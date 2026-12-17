@@ -1,5 +1,7 @@
 "use client";
 
+import { TechIcon } from "@/components/ui/TechIcon";
+
 import { Fragment, useState, type FormEvent } from "react";
 
 import type { MonographProject } from "@/lib/monograph/data";
@@ -197,22 +199,18 @@ export function MonographDrawers({
             <>
               <h3>{mode.project.title}</h3>
               <p>{mode.project.description}</p>
-              {mode.project.points.length > 0 ? (
-                <div className="mg-drawer-stack">
-                  <small>Key Implementation</small>
-                  <ul className="mg-station-points">
-                    {mode.project.points.map((point, index) => (
-                      <li key={`${mode.project.id}-pt-${index}`}>{point}</li>
-                    ))}
-                  </ul>
+              {mode.project.details?.map(({ heading, body }, index) => (
+                <div className="mg-drawer-stack" key={index}>
+                  <small>{heading}</small>
+                  <p style={{ whiteSpace: "pre-line" }}>{body}</p>
                 </div>
-              ) : null}
+              ))}
               <div className="mg-drawer-stack">
                 <small>Tech Stack</small>
                 {mode.project.stack.map((tech, index) => (
                   <Fragment key={`${mode.project.id}-tech-${tech}-${index}`}>
                     {index > 0 ? <span className="mg-sep">/</span> : null}
-                    {tech}
+                    <TechIcon name={tech} />
                   </Fragment>
                 ))}
               </div>

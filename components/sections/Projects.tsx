@@ -1,5 +1,7 @@
 "use client";
 
+import { TechIcon } from "@/components/ui/TechIcon";
+
 import { ordered } from "@/lib/cms/presentation";
 import {
   useCallback,
@@ -571,6 +573,17 @@ export function Projects({
 
               <h3>{activeProject.title}</h3>
               <p>{activeProject.description}</p>
+              {!!activeProject.details?.length && (
+                <details className="project-details">
+                  <summary>Project details</summary>
+                  {activeProject.details.map(({ heading, body }, index) => (
+                    <section key={index}>
+                      <h4>{heading}</h4>
+                      <p>{body}</p>
+                    </section>
+                  ))}
+                </details>
+              )}
             </div>
 
             <div className="projects-dossier-meta">
@@ -587,7 +600,7 @@ export function Projects({
                       className="tag"
                       key={`${activeProject.id}-${tag}-${tagIndex}`}
                     >
-                      {tag}
+                      <TechIcon name={tag} />
                     </span>
                   ))}
                 </div>
