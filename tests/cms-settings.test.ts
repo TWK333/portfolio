@@ -183,3 +183,16 @@ test("buildMonographViewModel maps CMS content cleanly and propagates admin over
   assert.equal(customizedVm.proofPoints[0]?.title, "Uptime");
   assert.equal(customizedVm.proofPoints[0]?.sub, "Production SLA");
 });
+
+test("V2 uses editable project copy and the CMS checks each detail section", () => {
+  const content = structuredClone(defaultPortfolioContent);
+  const project = content.projects[2];
+  project.details = [{ heading: "New heading", body: "New text" }];
+  project.description = "New summary";
+  assert.ok(validateContentValue("projects", project));
+  const entry = buildMonographViewModel(content, defaultSiteSettings).projects[2];
+  assert.equal(entry.brief, project.description);
+  assert.deepEqual(entry.details, project.details);
+  project.details[0].body = "<script>alert(1)</script>";
+  assert.equal(validateContentValue("projects", project), false);
+});

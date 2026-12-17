@@ -1,5 +1,7 @@
 "use client";
 
+import { TechIcon } from "@/components/ui/TechIcon";
+
 import { WARDROBE_COVER } from "@/lib/cms/covers";
 import Image from "next/image";
 import { useRef, useState } from "react";
@@ -27,13 +29,13 @@ function Cover({ project, name }: { project: SkyProject; name: string }) {
         src={src}
         key={src}
         onError={() => setFailed((previous) => [...previous, src])}
-        className={src === WARDROBE_COVER ? "wardrobe-cover" : undefined}
+        className={src === "/projects/wat2wear.png" ? "wardrobe-cover" : undefined}
         alt=""
         width={1920}
         height={1080}
         draggable={false}
         sizes="(max-width: 740px) 82vw, (min-width: 1800px) 800px, 45vw"
-        unoptimized={src !== WARDROBE_COVER}
+        unoptimized={src !== WARDROBE_COVER && !src.startsWith("/api/media/")}
       />
     );
   return (
@@ -191,11 +193,11 @@ export function Showcase({
         <div className="case">
           <h3 id="project-title">{project.title}</h3>
           {project.sections.length ? (
-            project.sections.map(([heading, ...paragraphs]) => (
-              <div key={heading}>
+            project.sections.map(([heading, ...paragraphs], index) => (
+              <div key={index}>
                 <h4>{heading}</h4>
-                {paragraphs.map((text) => (
-                  <p key={text}>{text}</p>
+                {paragraphs.map((text, i) => (
+                  <p key={i} style={{ whiteSpace: "pre-line" }}>{text}</p>
                 ))}
               </div>
             ))
@@ -205,7 +207,13 @@ export function Showcase({
           {project.stack.length > 0 && (
             <>
               <h4>Built with</h4>
-              <p>{project.stack.join(" · ")}</p>
+              <ul className="tech-stickers">
+                {project.stack.map((name, index) => (
+                  <li key={index}>
+                    <TechIcon name={name} />
+                  </li>
+                ))}
+              </ul>
             </>
           )}
           <div className="case-links">

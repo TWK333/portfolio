@@ -7,6 +7,25 @@ export function Symbols({ logoUrl }: { logoUrl: string }) {
       xmlns="http://www.w3.org/2000/svg"
     >
       <defs>
+        {/* Trace the combined silhouette of the logo and type onto white vinyl. */}
+        <filter
+          id="sky-sticker"
+          x="-30%"
+          y="-80%"
+          width="160%"
+          height="280%"
+          colorInterpolationFilters="sRGB"
+        >
+          <feGaussianBlur in="SourceAlpha" stdDeviation="3.5" />
+          <feComponentTransfer result="outline">
+            <feFuncA type="linear" slope="55" intercept="-1.5" />
+          </feComponentTransfer>
+          <feFlood floodColor="white" />
+          <feComposite in2="outline" operator="in" />
+          <feDropShadow dx="0" dy="2" stdDeviation="0.55" floodColor="#133982" floodOpacity=".22" />
+          <feDropShadow dx="0" dy="3" stdDeviation="3.2" floodColor="#194693" floodOpacity=".17" result="backing" />
+          <feComposite in="SourceGraphic" in2="backing" operator="over" />
+        </filter>
         <symbol id="logo" viewBox="0 0 112 45">
           {logoUrl ? (
             <image

@@ -1151,6 +1151,17 @@ h2 {
   text-transform: uppercase;
 }
 
+.project-details summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.project-details h4 {
+  margin: 1.25rem 0 0.4rem;
+}
+.project-details p {
+  white-space: pre-line;
+}
+
 .projects-dossier-story h3 {
   font-size: clamp(23px, 2.5vw, 33px);
   font-weight: 800;
@@ -1662,40 +1673,6 @@ h2 {
     linear-gradient(180deg, rgb(245 240 230 / 8%), rgb(245 240 230 / 3%)),
     rgb(11 11 9 / 30%);
   box-shadow: 0 14px 34px rgb(0 0 0 / 16%);
-}
-
-.si-logo {
-  display: grid;
-  width: 30px;
-  height: 30px;
-  flex: none;
-  place-items: center;
-  border-radius: 10px;
-  border: 1px solid rgb(245 240 230 / 14%);
-  background: var(--logo-bg, rgb(11 11 9 / 72%));
-  box-shadow: 0 0 18px color-mix(in srgb, var(--c), transparent 82%);
-  transition: transform 0.22s ease;
-}
-
-.si-logo svg {
-  width: 17px;
-  height: 17px;
-}
-
-.si-logo.has-image {
-  border-color: rgb(245 240 230 / 28%);
-  background: rgb(245 240 230 / 92%);
-  box-shadow: 0 0 18px rgb(0 0 0 / 18%);
-}
-
-.si-logo.has-image img {
-  width: 21px;
-  height: 21px;
-  object-fit: contain;
-}
-
-.stack-icon:hover .si-logo {
-  transform: rotate(-5deg) scale(1.07);
 }
 
 .ai-note {
@@ -2676,23 +2653,6 @@ h2 {
   border-color: color-mix(in srgb, var(--accent), transparent 45%);
   background: #ffffff;
   box-shadow: 0 10px 24px rgb(18 19 17 / 7%);
-}
-
-[data-theme="light"] .si-logo:not(.has-image) {
-  border-color: rgb(18 19 17 / 12%);
-  background: var(--logo-bg, #f4f1ea);
-  box-shadow: none;
-}
-
-[data-theme="light"] .si-logo.has-image {
-  border-color: rgb(18 19 17 / 11%);
-  background: #f6f3ec;
-  box-shadow: none;
-}
-
-[data-theme="light"] .si-logo.is-dark-chip {
-  border-color: #141513;
-  background: #141513;
 }
 
 [data-theme="light"] .cert-list {

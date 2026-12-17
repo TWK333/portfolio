@@ -2,12 +2,10 @@ import { PORTFOLIO_COVER, WARDROBE_COVER } from "@/lib/cms/covers";
 import { ordered } from "@/lib/cms/presentation";
 import type { PortfolioContent, ProjectItem } from "@/lib/cms/types";
 import { defaultPortfolioContent as defaults } from "@/lib/cms/defaults";
-import { projectCopy, journeyCopy } from "./copy";
+import { journeyCopy } from "./copy";
 
 const artwork: Record<string, string> = {
   WARDROBE: WARDROBE_COVER,
-  METRO: "/sky/metro.webp",
-  BLOG: "/sky/blog.webp",
 };
 
 export function buildSkyProjects(projects: ProjectItem[]) {
@@ -20,24 +18,21 @@ export function buildSkyProjects(projects: ProjectItem[]) {
       label === "PORTFOLIO" &&
       p.title === "Portfolio & Custom CMS · V2" &&
       p.description.includes("Both portfolio designs");
-    const preset = original ? projectCopy[label] : undefined;
-    const useCopy =
-      preset && (original?.description === p.description || legacy);
+    const useDefault = original && (original.description === p.description || legacy);
+    const details = p.details ?? (useDefault ? original.details : undefined);
     const image = p.images[0];
     const animatedCover =
       label === "PORTFOLIO" && (!image || image === PORTFOLIO_COVER);
-    const short =
-      preset && (original?.title === p.title || legacy)
-        ? preset.short
-        : p.title;
+    const short = legacy ? "Portfolio OS" :
+      label === "WARDROBE" && original?.title === p.title ? "Wat2Wear" : p.title;
     return {
       id: p.id,
       title: legacy ? short : p.title,
       short,
-      summary: useCopy
-        ? (preset.summary ?? original?.description ?? p.description)
-        : p.description,
-      sections: useCopy ? preset.sections : [],
+      summary: legacy && original ? original.description : p.description,
+      sections: (details ?? []).map(({ heading, body }) => [
+        heading, ...body.split(/\n\s*\n/),
+      ]),
       stack: p.techStack,
       github: p.githubUrl,
       live: p.liveUrl,
@@ -114,7 +109,7 @@ export function buildSkyProfile(content: PortfolioContent) {
     skills: content.skills.map(({ id, category, items }) => ({
       id,
       title: category,
-      items: items.map((i) => i.name),
+      items,
     })),
     awards: content.certifications.map(({ id, title, meta, url }) => ({
       id,

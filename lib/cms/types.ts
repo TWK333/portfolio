@@ -35,6 +35,7 @@ export type ProjectItem = Identified & {
   title: string;
   label: string;
   description: string;
+  details?: { heading: string; body: string }[];
   techStack: string[];
   githubUrl: string;
   liveUrl: string;

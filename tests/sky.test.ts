@@ -7,7 +7,7 @@ import { buildSkyProfile, buildSkyProjects } from "@/lib/sky/data";
 test("V3 presents the portfolio CMS and preserves the Wat2Wear cover on old records", () => {
   const projects = structuredClone(defaultPortfolioContent.projects);
   const wardrobe = projects.find((p) => p.label === "WARDROBE")!;
-  assert.equal(wardrobe.images[0], "/projects/wat2wear.png");
+  assert.equal(wardrobe.images[0], "/projects/wat2wear.webp");
   wardrobe.images = [];
   const entries = buildSkyProjects(projects);
   assert.equal(entries[0].animatedCover, true);
@@ -15,7 +15,7 @@ test("V3 presents the portfolio CMS and preserves the Wat2Wear cover on old reco
   assert.match(entries[0].sections.flat().join(" "), /three layouts/);
   assert.equal(
     entries.find((item) => item.short === "Wat2Wear")?.image,
-    "/projects/wat2wear.png",
+    "/projects/wat2wear.webp",
   );
 });
 
@@ -24,6 +24,7 @@ test("V3 respects CMS ordering, new entries, edits, custom media and deletions",
     defaultPortfolioContent.projects,
   );
   portfolio.images = ["/api/media/custom.webp"];
+  delete wardrobe.details; // Legacy CMS record without editable sections.
   wardrobe.title = "New wardrobe";
   wardrobe.description = "Revised project description";
   wardrobe.order = -1;
@@ -64,4 +65,17 @@ test("V3 maps education and work into one timeline and reflects profile edits", 
   assert.equal(profile.stations.at(-1)?.description, "An edited description.");
   assert.deepEqual(profile.skills, []);
   assert.deepEqual(profile.awards, []);
+});
+
+test("IBetter summaries and detailed sections can be edited independently", () => {
+  const projects = structuredClone(defaultPortfolioContent.projects);
+  assert.deepEqual(projects.map((p) => p.label), ["PORTFOLIO", "WARDROBE", "IBETTER"]);
+  const invoice = projects[2];
+  invoice.description = "Updated summary";
+  invoice.details = [{ heading: "New section", body: "First\n\nSecond" }];
+  const [entry] = buildSkyProjects([invoice]);
+  assert.equal(entry.summary, invoice.description);
+  assert.deepEqual(entry.sections, [["New section", "First", "Second"]]);
+  invoice.details = [];
+  assert.deepEqual(buildSkyProjects([invoice])[0].sections, []);
 });

@@ -4,7 +4,7 @@ import { useState } from "react";
 import { FiImage, FiPlus, FiTrash2 } from "react-icons/fi";
 
 import { MediaPickerModal } from "@/components/admin/ui/MediaPickerModal";
-import type { ContentKey } from "@/lib/cms/types";
+import type { ContentKey, ProjectItem } from "@/lib/cms/types";
 import { isHexColor } from "@/lib/validation/shared";
 
 type DraftRecord = Record<string, unknown>;
@@ -500,6 +500,13 @@ function ProjectFields({
   onPickImage: (index: number) => void;
   onAddImage: () => void;
 }) {
+  const details: NonNullable<ProjectItem["details"]> = Array.isArray(value.details)
+    ? value.details
+    : [];
+  const updateSection = (index: number, field: "heading" | "body", text: string) =>
+    setField("details", details.map((item, i) =>
+      i === index ? { ...item, [field]: text } : item,
+    ));
   const techStack = strArr(value, "techStack");
   const images = strArr(value, "images");
   const [stackInput, setStackInput] = useState(techStack.join(", "));
@@ -540,6 +547,47 @@ function ProjectFields({
           value={str(value, "description")}
         />
       </label>
+      <div className="mc-repeat-group">
+        <div className="mc-repeat-head">
+          <span>Project details ({details.length})</span>
+          <button
+            type="button"
+            className="mc-btn sm"
+            disabled={details.length >= 12}
+            onClick={() => setField("details", [...details, { heading: "", body: "" }])}
+          >
+            Add section
+          </button>
+        </div>
+        {details.map(({ heading, body }, index) => (
+          <div key={index} className="mc-form-field">
+            <div className="mc-repeat-row">
+              <input
+                aria-label={`Section ${index + 1} heading`}
+                placeholder="Section heading"
+                maxLength={180}
+                value={heading}
+                onChange={(event) => updateSection(index, "heading", event.target.value)}
+              />
+              <button
+                type="button"
+                className="mc-icon-btn"
+                aria-label={`Remove section ${index + 1}`}
+                onClick={() => setField("details", details.filter((_, i) => i !== index))}
+              >
+                <FiTrash2 aria-hidden="true" />
+              </button>
+            </div>
+            <textarea
+              aria-label={`Section ${index + 1} body`}
+              placeholder="Section text"
+              maxLength={5000}
+              value={body}
+              onChange={(event) => updateSection(index, "body", event.target.value)}
+            />
+          </div>
+        ))}
+      </div>
       <label className="mc-form-field">
         <span>Tech stack (comma-separated)</span>
         <input
