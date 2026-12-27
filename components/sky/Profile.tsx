@@ -4,7 +4,9 @@ import { TechIcon } from "@/components/ui/TechIcon";
 import { useState, useEffect, type KeyboardEvent } from "react";
 import type { SkyProfile } from "@/lib/sky/data";
 import { Cable } from "./Artwork";
+import { Contributions } from "./Contributions";
 import { Handheld } from "./Handheld";
+import { hasTencentAlbum } from "./handheldAlbum";
 import { KeyIcon } from "./KeyIcon";
 
 const modes = ["Experience", "Toolkit", "Recognition"];
@@ -27,6 +29,7 @@ export function Profile({
   isAdminPreview: boolean;
 }) {
   const { stations, skills, awards } = profile;
+  const [reading, setReading] = useState(false);
   const groups = [stations, skills, awards];
   const [mode, setMode] = useState(() =>
     Math.max(
@@ -36,8 +39,7 @@ export function Profile({
   );
   const [indexes, setIndexes] = useState(() => initialIndexes(profile));
   const index = indexes[mode];
-  const items = groups[mode];
-  const count = items.length;
+  const count = groups[mode].length;
   function select(i: number) {
     if (count)
       setIndexes((prev) =>
@@ -92,14 +94,16 @@ export function Profile({
     event.preventDefault();
     const delta = event.key === "ArrowLeft" || event.key === "ArrowUp" ? -1 : 1;
     const target = event.target as HTMLElement;
-    const container = target.closest(".modes,.selector");
+    const container = target.closest(".modes,.selectors");
     const vertical = event.key === "ArrowUp" || event.key === "ArrowDown";
     if (vertical || target.closest(".modes")) changeMode(delta);
     else step(delta);
     if (container)
       requestAnimationFrame(() =>
         container
-          .querySelector<HTMLButtonElement>('[aria-pressed="true"]')
+          .querySelector<HTMLButtonElement>(
+            '[aria-pressed="true"]:not([inert] *)',
+          )
           ?.focus({ preventScroll: true }),
       );
   }
@@ -109,7 +113,6 @@ export function Profile({
       : mode === 2
         ? "certifications"
         : stations[index]?.kind;
-  const award = awards[index];
   const station = stations[index];
   return (
     <section id="about" aria-labelledby="bio-title" data-active-key={active}>
@@ -122,6 +125,8 @@ export function Profile({
           </div>
           {count > 0 && (
             <Handheld
+              reading={reading}
+              albumAvailable={mode === 0 && hasTencentAlbum(station)}
               mode={mode}
               index={index}
               count={count}
@@ -146,85 +151,130 @@ export function Profile({
                     ),
                 )}
               </div>
-              <div
-                className={"selector " + selectors[mode]}
-                role="group"
-                aria-label={"Select " + modes[mode]}
-              >
-                {items.map((item, i) => {
-                  const label =
-                    "year" in item
-                      ? [item.year, item.organization, item.role].join(", ")
-                      : item.title;
-                  return (
-                    <button
-                      key={item.id}
-                      aria-label={label}
-                      data-tip={"year" in item ? undefined : label}
-                      aria-pressed={i === index}
-                      aria-controls="entry"
-                      onClick={() => select(i)}
-                    >
-                      {"year" in item ? (
-                        item.year
-                      ) : (
-                        <KeyIcon title={item.title} award={mode === 2} />
-                      )}
-                    </button>
-                  );
-                })}
+              <div className="alternatives selectors">
+                {groups.map(
+                  (items, group) =>
+                    items.length > 0 && (
+                      <div
+                        key={selectors[group]}
+                        inert={mode !== group}
+                        className={"selector " + selectors[group]}
+                        role="group"
+                        aria-label={"Select " + modes[group]}
+                      >
+                        {items.map((item, i) => {
+                          const label =
+                            "year" in item
+                              ? [item.year, item.organization, item.role].join(
+                                  ", ",
+                                )
+                              : item.title;
+                          return (
+                            <button
+                              key={item.id}
+                              aria-label={label}
+                              data-tip={"year" in item ? undefined : label}
+                              aria-pressed={i === indexes[group]}
+                              aria-controls="entry"
+                              onClick={() => select(i)}
+                            >
+                              {"year" in item ? (
+                                item.year
+                              ) : (
+                                <KeyIcon
+                                  title={item.title}
+                                  award={group === 2}
+                                />
+                              )}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    ),
+                )}
               </div>
-              <div id="entry" aria-live="polite" aria-atomic="true">
-                <div className="entry-copy" key={items[index]?.id}>
-                  {mode === 0 && station && (
-                    <>
-                      <h3>{station.organization}</h3>
-                      <h4>{station.role}</h4>
-                      <time>{station.period}</time>
-                      <p>{station.description}</p>
-                    </>
-                  )}
-                  {mode === 1 && skills[index] && (
-                    <>
-                      <h3 id="toolkit-title">{skills[index].title}</h3>
-                      <ul className="tech-stickers" aria-labelledby="toolkit-title">
-                        {skills[index].items.map((skill, i) => (
-                          <li key={i}>
-                            <TechIcon name={skill.name} color={skill.color} />
-                          </li>
-                        ))}
-                      </ul>
-                    </>
-                  )}
-                  {mode === 2 && award && (
-                    <>
-                      <h3 className="credential">{award.title}</h3>
-                      <time>{award.meta}</time>
-                      <br />
-                      {award.url && (
-                        <a
-                          className="under"
-                          href={award.url}
-                          target="_blank"
-                          rel="noopener"
-                        >
-                          View{" "}
-                          {/dean/i.test(award.title)
-                            ? "honour list"
-                            : "credential"}{" "}
-                          <svg width="19" height="19">
-                            <use href="#out" />
-                          </svg>
-                        </a>
-                      )}
-                    </>
-                  )}
-                </div>
+              <div
+                className="alternatives"
+                id="entry"
+                aria-live="polite"
+                aria-atomic="true"
+              >
+                {stations.map((station, i) => (
+                  <div
+                    className="entry-copy"
+                    key={station.id}
+                    inert={mode !== 0 || index !== i}
+                  >
+                    <h3>{station.organization}</h3>
+                    <h4>{station.role}</h4>
+                    <time>{station.period}</time>
+                    <p>{station.description}</p>
+                    {station.highlights.length > 0 && (
+                      <button
+                        className="under"
+                        aria-haspopup="dialog"
+                        onClick={() => setReading(true)}
+                      >
+                        Contributions <span>+</span>
+                      </button>
+                    )}
+                  </div>
+                ))}
+                {skills.map((skillGroup, i) => (
+                  <div
+                    className="entry-copy"
+                    key={skillGroup.id}
+                    inert={mode !== 1 || index !== i}
+                  >
+                    <h3 className="toolkit-title">{skillGroup.title}</h3>
+                    <ul className="tech-stickers" aria-label={skillGroup.title}>
+                      {skillGroup.items.map((skill, i) => (
+                        <li key={i}>
+                          <TechIcon name={skill.name} color={skill.color} />
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+                {awards.map((award, i) => (
+                  <div
+                    className="entry-copy"
+                    key={award.id}
+                    inert={mode !== 2 || index !== i}
+                  >
+                    <h3 className="credential">{award.title}</h3>
+                    <time>{award.meta}</time>
+                    <br />
+                    {award.url && (
+                      <a
+                        className="under"
+                        href={award.url}
+                        target="_blank"
+                        rel="noopener"
+                      >
+                        View{" "}
+                        {/dean/i.test(award.title)
+                          ? "honour list"
+                          : "credential"}{" "}
+                        <svg width="19" height="19">
+                          <use href="#out" />
+                        </svg>
+                      </a>
+                    )}
+                  </div>
+                ))}
               </div>
             </div>
           )}
         </div>
       </div>
+      {reading && station && (
+        <Contributions
+          station={station}
+          index={index}
+          onClose={() => setReading(false)}
+        />
+      )}
     </section>
   );
 }

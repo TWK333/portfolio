@@ -19,19 +19,19 @@ export const projects: readonly Project[] = [
     title: "Portfolio OS",
     label: "PORTFOLIO",
     description:
-      "I built this portfolio and its private CMS. I can publish projects and switch layouts without redeploying. Built-in analytics show where visitors spend their time.",
+      "Portfolio OS combines a public portfolio with a private CMS. A live preview shows how edits will look across devices before publication. Content and layout changes go live without a redeployment.",
     details: [
       {
-        heading: "Publishing a project",
-        body: "From one dashboard, I can upload a cover, edit the tech stack and reorder projects. The live preview shows the site at desktop, tablet and phone widths.",
+        heading: "Publishing and previews",
+        body: "The dashboard brings project descriptions, cover images and technology lists into one editor. Authors can reorder projects and preview the result at desktop, tablet and phone widths.",
       },
       {
-        heading: "Managing the site",
-        body: "I can switch between three layouts without rewriting the content, replace my résumé from the media library and update search metadata. MongoDB stores the content, while GridFS holds images and PDFs.",
+        heading: "One collection, three layouts",
+        body: "All three layouts read from the same content in MongoDB. Switching designs preserves project details, search metadata and media references. GridFS stores images and résumé PDFs.",
       },
       {
-        heading: "Analytics and inquiries",
-        body: "The analytics dashboard shows traffic sources, section views and average time spent in each section. A built-in inbox lets me review inquiries and flag messages as unread.",
+        heading: "Visitor analytics and enquiries",
+        body: "The analytics dashboard shows how visitors arrive, which sections they view and how long they spend there. A private inbox collects enquiries and lets the site owner mark messages for follow-up.",
       },
     ],
     stack: ["Next.js", "TypeScript", "Three.js", "WebGL", "React", "MongoDB", "GridFS"],
@@ -46,19 +46,19 @@ export const projects: readonly Project[] = [
     label: "WARDROBE",
     images: [WARDROBE_COVER],
     description:
-      "I built Wat2Wear so people can plan outfits with clothes they already own. The app turns photos into cutouts you can arrange on a canvas, then lets you check the forecast and pick a day to wear the outfit.",
+      "Wat2Wear turns photos of clothes into a digital wardrobe. Users can combine pieces they already own, check the forecast and plan outfits for specific days.",
     details: [
       {
-        heading: "Turning photos into a wardrobe",
-        body: "To make it easy to layer pieces, I built a Python service that removes photo backgrounds with rembg. Google Cloud Vision then analyses each cutout and suggests a garment type and dominant colour. The NestJS API saves those details with the image link in PostgreSQL.",
+        heading: "From photo to wardrobe",
+        body: "A Python service removes the background from each photo using rembg. Google Cloud Vision suggests the garment type and dominant colour. The NestJS API stores these details alongside the image link in PostgreSQL.",
       },
       {
-        heading: "Keeping clothes on the canvas",
-        body: "I built the outfit editor with React Native Gesture Handler and Reanimated. You can drag a shirt over a pair of jeans, resize it and turn it at an angle. When you let go, the editor accounts for the new size and rotation before sliding any overhanging edges back into view.",
+        heading: "Outfit editor",
+        body: "Users can layer, resize and rotate garments on a canvas. When a gesture ends, the editor uses the new dimensions and angle to slide any overhanging edges back into view. React Native Gesture Handler and Reanimated handle the interaction.",
       },
       {
-        heading: "Planning around the forecast",
-        body: "The app shows local conditions and daily highs and lows from Open-Meteo. You can check whether tomorrow calls for a raincoat, save an outfit to that date and get a reminder through OneSignal. If you remove the plan, the backend cancels the pending reminder.",
+        heading: "Weather and reminders",
+        body: "Local forecasts from Open-Meteo show daily highs and lows alongside outfit plans. Saving an outfit to a date schedules a OneSignal reminder. Removing the plan cancels it.",
       },
     ],
     stack: [
@@ -82,19 +82,19 @@ export const projects: readonly Project[] = [
     title: "IBetter",
     label: "IBETTER",
     description:
-      "I built IBetter to turn photos and messages into invoices for Malaysian businesses. Users can check the details in a live preview, track overdue invoices and export to PDF, Word or Excel.",
+      "IBetter helps Malaysian businesses turn photos and messages into invoices. Users can review a live draft, track overdue payments and export invoices to PDF, Word or Excel.",
     details: [
       {
-        heading: "From a photo to an editable invoice",
-        body: "I designed the editor around a single draft. A business owner can answer guided questions, fill in a form or let OpenAI extract details from a photo or pasted text. Each route opens the same live preview, so they can correct a quantity or a customer name before saving.",
+        heading: "Invoice capture",
+        body: "Guided questions, manual entry and AI-assisted extraction all lead to the same editable draft. OpenAI extracts invoice details from photos or pasted text, and a live preview makes it easy to check names and quantities before saving.",
       },
       {
-        heading: "Getting the totals right",
-        body: "I used decimal arithmetic to apply discounts and calculate Malaysia’s sales and service tax (SST) on each line. The editor rounds each amount to the nearest sen before adding it up. The server recalculates the totals when the invoice is saved.",
+        heading: "Discounts and tax",
+        body: "The editor uses decimal arithmetic to apply discounts and calculate Malaysian sales and service tax (SST) for each line item. It rounds each amount to the nearest sen before adding the totals. The server recalculates them when the invoice is saved.",
       },
       {
-        heading: "Finding and sharing invoices",
-        body: "I built a searchable library where each business can filter invoices by status, find overdue payments and download up to 50 invoices in one ZIP file. PDF preserves the layout for clients, while the Excel export keeps formulas editable.",
+        heading: "Search and export",
+        body: "Businesses can filter invoices by status, find overdue payments and download up to 50 invoices in one ZIP file. PDF preserves the invoice layout, while Excel keeps formulas editable.",
       },
     ],
     stack: ["Next.js", "TypeScript", "Zustand", "Prisma", "PostgreSQL", "OpenAI"],

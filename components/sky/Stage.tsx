@@ -5,21 +5,37 @@ export function Stage() {
   const canvas = useRef<HTMLCanvasElement>(null),
     grip = useRef<HTMLButtonElement>(null);
   useEffect(() => {
-    const gl = canvas.current?.getContext("webgl2", {
-      alpha: true,
-      antialias: true,
-    });
-    if (!gl) return;
     let stopped = false,
       dispose: (() => void) | undefined;
-    import("./machine")
-      .then(({ startMachine }) => {
+    let idle: number | undefined;
+    let timer: number | undefined;
+    async function start() {
+      try {
+        const gl = canvas.current?.getContext("webgl2", {
+          alpha: true,
+          antialias: true,
+        });
+        if (!gl) return;
+        const { startMachine } = await import("./machine");
         if (stopped || !canvas.current || !grip.current) return;
         dispose = startMachine(canvas.current, grip.current, gl);
-      })
-      .catch((error) => console.warn("Using the still illustration", error));
+      } catch (error) {
+        console.warn("Using the still illustration", error);
+      }
+    }
+    // Paint the preloaded illustration before allocating a WebGL context.
+    const frame = requestAnimationFrame(() => {
+      if (typeof window.requestIdleCallback === "function") {
+        idle = window.requestIdleCallback(start, { timeout: 600 });
+      } else {
+        timer = window.setTimeout(start, 120);
+      }
+    });
     return () => {
       stopped = true;
+      cancelAnimationFrame(frame);
+      if (idle !== undefined) window.cancelIdleCallback(idle);
+      window.clearTimeout(timer);
       dispose?.();
     };
   }, []);

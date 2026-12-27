@@ -4,20 +4,24 @@
  * @param {number} mode
  * @param {number} index
  * @param {number} count
+ * @param {boolean} [reader]
  */
-export function mountCity(lcd, mode, index, count) {
+export function mountCity(lcd, mode, index, count, reader = false) {
   const less = matchMedia("(prefers-reduced-motion: reduce)");
   const ctx = lcd.getContext("2d"),
     W = lcd.width,
     H = lcd.height;
   if (!ctx) return;
   const backdrop = document.createElement("canvas");
+  // Keep the landmarks and mascot together at the right of the wider reader.
+  const offset = W - 208;
   backdrop.width = W;
   backdrop.height = H;
   let pen = ctx,
     elapsed = 0,
     previous = 0,
     loopId = 0,
+    paused = false,
     visible = false;
   const dark = "#081b5d",
     light = "#fcfffe",
@@ -47,7 +51,7 @@ export function mountCity(lcd, mode, index, count) {
     rect(0, 0, W, H, sky);
     for (let j = -12; j <= 12; j++) {
       let w = Math.round(Math.sqrt(12 * 12 - j * j));
-      rect(139 - w, 36 + j, w * 2, 1, mode === 2 ? "#fffbe1" : "#ffdf54");
+      rect(offset + 139 - w, 36 + j, w * 2, 1, mode === 2 ? "#fffbe1" : "#ffdf54");
     }
     if (mode === 2)
       for (let j = 0; j < 36; j++)
@@ -68,6 +72,8 @@ export function mountCity(lcd, mode, index, count) {
       }
     }
     // Petronas Towers and skybridge
+    pen.save();
+    pen.translate(offset, 0);
     const edge = "#214ea2",
       shade = "#5180d0",
       steel = "#b3def7";
@@ -116,6 +122,7 @@ export function mountCity(lcd, mode, index, count) {
       rect(36 - r, y, r * 2 + 1, 1, light);
       rect(36 - r + 2, y, 2, h, light);
     });
+    pen.restore();
     for (let x = 0; x < W; x += 4) {
       const y = 104 + Math.round(Math.sin(x * 1.9) * 3);
       rect(x, y, 5, 18, p[5]);
@@ -216,26 +223,29 @@ export function mountCity(lcd, mode, index, count) {
   }
   function drawScene(t) {
     ctx.drawImage(backdrop, 0, 0);
-    cloud(((t * 3 + 53) % 300) - 64, 28, 2);
-    cloud(((t * 4 + 125) % 306) - 32, 18, 1);
-    cloud(((t * 2 + 226) % 304) - 48, 50, 1);
-    for (let i = 0; i < 3; i++) pixelHeart(10 + i * 10, 9);
-    rect(181, 9, 15, 7, light);
-    rect(196, 11, 2, 3, light);
-    rect(182, 10, 13, 5, dark);
-    for (let i = 0; i < 3; i++) rect(183 + i * 4, 11, 3, 3, "#a2ffaf");
+    cloud(((t * 3 + 53) % (300 + offset)) - 64, 28, 2);
+    cloud(((t * 4 + 125) % (306 + offset)) - 32, 18, 1);
+    cloud(((t * 2 + 226 + offset) % (304 + offset)) - 48, 50, 1);
+    if (!reader) {
+      for (let i = 0; i < 3; i++) pixelHeart(10 + i * 10, 9);
+      rect(181, 9, 15, 7, light);
+      rect(196, 11, 2, 3, light);
+      rect(182, 10, 13, 5, dark);
+      for (let i = 0; i < 3; i++) rect(183 + i * 4, 11, 3, 3, "#a2ffaf");
+    }
     const y = 58 + Math.round(Math.sin(t * 2.6) * 3);
     if (mode === 2) cup(101, y);
     else if (mode === 1) terminal(101, y, t);
-    else mascot(101, y, t);
+    else mascot(offset + 101, y, t);
     for (let i = 0; i < 5; i++) {
-      const x = [64, 124, 134, 74, 55][i],
+      const x = offset + [64, 124, 134, 74, 55][i],
         k = [58, 32, 72, 79, 37][i],
         r = 1 + Math.round(1 + Math.sin(t * 4 + i * 2));
       rect(x - r, k, 2 * r + 1, 1, "#fff9a0");
       rect(x, k - r, 1, 2 * r + 1, light);
     }
 
+    if (reader) return;
     const markers = Math.min(18, count);
     for (let i = 0; i < markers; i++)
       rect(
@@ -254,7 +264,7 @@ export function mountCity(lcd, mode, index, count) {
       "Pixel art of Kuala Lumpur with " +
         ["a smiling computer", "a code editor", "a trophy"][mode],
     );
-    if (!less.matches)
+    if (!reader && !less.matches)
       lcd.animate(
         [
           { opacity: 0.3, filter: "brightness(2)" },
@@ -265,7 +275,7 @@ export function mountCity(lcd, mode, index, count) {
   }
   function animateLCD(now) {
     loopId = 0;
-    if (less.matches || !visible) return;
+    if (paused || less.matches || !visible) return;
     if (now - previous > 65) {
       elapsed += Math.min(0.12, (now - previous) / 1000);
       previous = now;
@@ -273,21 +283,32 @@ export function mountCity(lcd, mode, index, count) {
     }
     loopId = requestAnimationFrame(animateLCD);
   }
-  function playLCD() {
-    if (visible && !loopId && !less.matches)
+  function syncPlayback() {
+    if (paused || !visible || less.matches) {
+      cancelAnimationFrame(loopId);
+      loopId = 0;
+    } else if (!loopId) {
+      previous = performance.now();
       loopId = requestAnimationFrame(animateLCD);
+    }
   }
 
   const visibility = new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
-    playLCD();
+    syncPlayback();
   });
   visibility.observe(lcd);
-  less.addEventListener("change", playLCD);
+  less.addEventListener("change", syncPlayback);
   refreshScene();
-  return () => {
-    visibility.disconnect();
-    less.removeEventListener("change", playLCD);
-    cancelAnimationFrame(loopId);
+  return {
+    setPaused(value) {
+      paused = value;
+      syncPlayback();
+    },
+    dispose() {
+      visibility.disconnect();
+      less.removeEventListener("change", syncPlayback);
+      cancelAnimationFrame(loopId);
+    },
   };
 }

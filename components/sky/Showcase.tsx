@@ -7,6 +7,7 @@ import Image from "next/image";
 import { useRef, useState } from "react";
 import type { SkyProject } from "@/lib/sky/data";
 import { PortfolioPrint } from "./Artwork";
+import { DetailsDialog, type DetailsDialogHandle } from "./DetailsDialog";
 
 const lift = "translate(-13%,-12%) rotate(-17deg) rotateY(32deg) scale(.96)";
 const flip = [
@@ -16,7 +17,15 @@ const flip = [
   { transform: "translate(5%,-5%) rotate(10deg) scale(.945)", zIndex: 1 },
 ];
 
-function Cover({ project, name }: { project: SkyProject; name: string }) {
+function Cover({
+  project,
+  name,
+  active,
+}: {
+  project: SkyProject;
+  name: string;
+  active: boolean;
+}) {
   const [failed, setFailed] = useState<string[]>([]);
   const src = [project.image, project.fallbackImage].find(
     (url) => url && !failed.includes(url),
@@ -29,8 +38,13 @@ function Cover({ project, name }: { project: SkyProject; name: string }) {
         src={src}
         key={src}
         onError={() => setFailed((previous) => [...previous, src])}
-        className={src === "/projects/wat2wear.png" ? "wardrobe-cover" : undefined}
+        className={
+          src === "/projects/wat2wear.png" ? "wardrobe-cover" : undefined
+        }
         alt=""
+        loading="lazy"
+        decoding="async"
+        fetchPriority={active ? "auto" : "low"}
         width={1920}
         height={1080}
         draggable={false}
@@ -61,9 +75,10 @@ export function Showcase({
   const [current, setCurrent] = useState(0);
   const stack = useRef<HTMLDivElement>(null);
   const start = useRef<number | null>(null);
-  const dialog = useRef<HTMLDialogElement>(null);
+  const dialog = useRef<DetailsDialogHandle>(null);
   const n = projects.length;
   const project = projects[current];
+  const [title, subtitle] = project.title.split(/ · (.+)/);
   function turn(direction: number) {
     if (n < 2) return;
     const next = (current + direction + n) % n;
@@ -79,7 +94,7 @@ export function Showcase({
     setCurrent(next);
   }
   function open() {
-    dialog.current?.showModal();
+    dialog.current?.open();
   }
   return (
     <>
@@ -130,7 +145,7 @@ export function Showcase({
                 className="print"
                 data-order={(i - current + n) % n}
               >
-                <Cover project={item} name={name} />
+                <Cover project={item} name={name} active={i === current} />
               </figure>
             ))}
           </div>
@@ -161,11 +176,18 @@ export function Showcase({
                 </button>
               </div>
             )}
-            <div aria-live="polite" aria-atomic="true" id="project">
-              <div className="entry-copy" key={project.id}>
-                <h3>{project.short}</h3>
-                <p>{project.summary}</p>
-              </div>
+            <div
+              className="alternatives"
+              aria-live="polite"
+              aria-atomic="true"
+              id="project"
+            >
+              {projects.map((item, i) => (
+                <div className="entry-copy" key={item.id} inert={i !== current}>
+                  <h3>{item.short}</h3>
+                  <p>{item.summary}</p>
+                </div>
+              ))}
             </div>
             <button
               className="under"
@@ -178,68 +200,62 @@ export function Showcase({
           </div>
         </div>
       </section>
-      <dialog
+      <DetailsDialog
         ref={dialog}
-        aria-labelledby="project-title"
-        onClick={(e) => {
-          if (e.target === e.currentTarget) dialog.current?.close();
-        }}
+        id="project-title"
+        title={title}
+        subtitle={subtitle}
+        closeLabel="Close project"
       >
-        <form method="dialog">
-          <button aria-label="Close project" className="round">
-            ×
-          </button>
-        </form>
-        <div className="case">
-          <h3 id="project-title">{project.title}</h3>
-          {project.sections.length ? (
-            project.sections.map(([heading, ...paragraphs], index) => (
-              <div key={index}>
-                <h4>{heading}</h4>
-                {paragraphs.map((text, i) => (
-                  <p key={i} style={{ whiteSpace: "pre-line" }}>{text}</p>
-                ))}
-              </div>
-            ))
-          ) : (
-            <p>{project.summary}</p>
+        {project.sections.length ? (
+          project.sections.map(([heading, ...paragraphs], index) => (
+            <div key={index}>
+              <h4>{heading}</h4>
+              {paragraphs.map((text, i) => (
+                <p key={i} style={{ whiteSpace: "pre-line" }}>
+                  {text}
+                </p>
+              ))}
+            </div>
+          ))
+        ) : (
+          <p>{project.summary}</p>
+        )}
+        {project.stack.length > 0 && (
+          <>
+            <h4>Built with</h4>
+            <ul className="tech-stickers">
+              {project.stack.map((name, index) => (
+                <li key={index}>
+                  <TechIcon name={name} />
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+        <div className="case-links">
+          {[
+            ["Live site", project.live],
+            ["GitHub", project.github],
+          ].map(
+            ([label, url]) =>
+              url && (
+                <a
+                  className="under"
+                  key={label}
+                  href={url}
+                  target="_blank"
+                  rel="noopener"
+                >
+                  {label}
+                  <svg width="19" height="19">
+                    <use href="#out" />
+                  </svg>
+                </a>
+              ),
           )}
-          {project.stack.length > 0 && (
-            <>
-              <h4>Built with</h4>
-              <ul className="tech-stickers">
-                {project.stack.map((name, index) => (
-                  <li key={index}>
-                    <TechIcon name={name} />
-                  </li>
-                ))}
-              </ul>
-            </>
-          )}
-          <div className="case-links">
-            {[
-              ["Live site", project.live],
-              ["GitHub", project.github],
-            ].map(
-              ([label, url]) =>
-                url && (
-                  <a
-                    className="under"
-                    key={label}
-                    href={url}
-                    target="_blank"
-                    rel="noopener"
-                  >
-                    {label}
-                    <svg width="19" height="19">
-                      <use href="#out" />
-                    </svg>
-                  </a>
-                ),
-            )}
-          </div>
         </div>
-      </dialog>
+      </DetailsDialog>
     </>
   );
 }

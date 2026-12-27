@@ -32,6 +32,6 @@ export const achievements = [
   {
     title: "Meta: Discovering AI — Unlocking the Future",
     meta: "2025",
-    href: "https://drive.google.com/file/d/17FGUgu1qlBiZogwfODPOzfzZtHomtnfh/view?usp=sharing",
+    href: "",
   },
 ] as const;
