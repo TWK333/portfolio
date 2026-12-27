@@ -10,41 +10,58 @@ export function mountMotion(root) {
     heading = q("h1"),
     stage = q(".stage"),
     flower = q(".flower");
-  const stack = q(".stack");
-  const handheld = q(".console");
+  const projects = q("#projects"),
+    showcase = q(".showcase"),
+    stack = q(".stack"),
+    handheld = q(".console");
   const wire = q(".link-cord"),
     plug = q(".jack i"),
     route = q("#lead"),
     casing = q(".jacket");
-  let wireLength = 0,
-    cordFrame = 0;
-  function traceCord() {
-    if (!wireLength) return;
-    const top = wire.getBoundingClientRect().top;
-    const mobile = matchMedia("(max-width:740px)").matches;
+  const narrow = matchMedia("(max-width:740px)");
+  let wireTop,
+    lastFraction,
+    cordFrame = 0,
+    scrollFrame = 0;
+  function traceCord(y, height) {
+    if (wireTop === undefined) return;
+    const top = wireTop - y;
+    const mobile = narrow.matches;
     const fraction = less.matches
       ? 1
       : Math.max(
           0,
           Math.min(
             1,
-            (innerHeight * 1.03 - top + (mobile ? innerHeight * 0.46 : 0)) /
-              (innerHeight * (mobile ? 0.98 : 0.57)),
+            (height * (mobile ? 1.49 : 1.03) - top) /
+              (height * (mobile ? 0.98 : 0.57)),
           ),
         );
-    casing.style.strokeDashoffset = wireLength * (1 - fraction);
+    if (fraction === lastFraction) return;
+    lastFraction = fraction;
+    casing.style.strokeDashoffset = 1 - fraction;
   }
   function routeCord() {
-    if (!stack || !wire) return;
+    if (!projects || !showcase || !stack || !wire) return;
     const b = wire.getBoundingClientRect(),
       p = plug.getBoundingClientRect(),
       s = stack.getBoundingClientRect();
     const x = p.left + p.width / 2 - b.left,
       y = p.top + p.height / 2 - b.top,
       w = b.width;
-    const mobile = matchMedia("(max-width:740px)").matches;
+    const mobile = narrow.matches;
+    // Cache document coordinates before writing the path. Its normalized
+    // pathLength keeps the reveal independent of layout and tilt.
+    const scrollY = window.scrollY,
+      height = innerHeight;
+    wireTop = b.top + scrollY;
+    // Layout offsets exclude the showcase's temporary entrance translation.
+    const stackTop =
+      projects.getBoundingClientRect().top +
+      showcase.offsetTop +
+      stack.offsetTop;
     const startX = s.left - b.left + s.width * (mobile ? 0.78 : 0.36),
-      startY = s.top - b.top + s.height * 0.72;
+      startY = stackTop - b.top + s.height * 0.72;
     const start = "M" + startX + " " + startY;
     if (mobile) {
       const gutter = w * 1.039,
@@ -112,12 +129,15 @@ export function mountMotion(root) {
           (y + 3),
       );
     }
-    wireLength = route.getTotalLength();
-    casing.style.strokeDasharray = wireLength + " " + wireLength;
-    traceCord();
+    traceCord(scrollY, height);
   }
-  function syncWire() {
-    if (cordFrame) return;
+  function syncWire(event) {
+    if (
+      event.target !== handheld ||
+      event.propertyName !== "transform" ||
+      cordFrame
+    )
+      return;
     function attach() {
       routeCord();
       cordFrame = handheld.getAnimations().length
@@ -129,20 +149,22 @@ export function mountMotion(root) {
 
   const size = new ResizeObserver(routeCord);
   for (const node of [
+    q("#home"),
     q("#about .chapter"),
-    q("#projects"),
+    projects,
     q(".arcade"),
     q(".hello"),
   ])
     if (node) size.observe(node);
   handheld?.addEventListener("transitionrun", syncWire, options);
-  handheld?.addEventListener("transitionend", routeCord, options);
   function scroll() {
-    traceCord();
+    scrollFrame = 0;
+    const y = window.scrollY,
+      height = window.innerHeight;
+    traceCord(y, height);
     if (less.matches) return;
-    const y = window.scrollY;
-    if (y < innerHeight * 1.3) {
-      sky.style.transform = "scale(" + (1 + (y / innerHeight) * 0.065) + ")";
+    if (y < height * 1.3) {
+      sky.style.transform = "scale(" + (1 + (y / height) * 0.065) + ")";
       heading.style.translate = "0 " + y * 0.26 + "px";
       stage.style.translate = "0 " + y * 0.065 + "px";
     }
@@ -155,17 +177,20 @@ export function mountMotion(root) {
       heading.style.removeProperty("translate");
       stage.style.removeProperty("translate");
       flower?.style.removeProperty("rotate");
-      routeCord();
-      scroll();
+      scheduleScroll();
     },
     options,
   );
-  window.addEventListener("scroll", scroll, options);
-  routeCord();
+  function scheduleScroll() {
+    if (!scrollFrame) scrollFrame = requestAnimationFrame(scroll);
+  }
+  window.addEventListener("scroll", scheduleScroll, options);
+  window.addEventListener("resize", scheduleScroll, options);
   scroll();
   return () => {
     size.disconnect();
     cancelAnimationFrame(cordFrame);
+    cancelAnimationFrame(scrollFrame);
     events.abort();
   };
 }

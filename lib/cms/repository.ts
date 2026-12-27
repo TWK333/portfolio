@@ -4,6 +4,7 @@ import { randomUUID } from "node:crypto";
 import { cache } from "react";
 
 import { ordered } from "@/lib/cms/presentation";
+import { refreshCopy } from "@/lib/cms/refresh-copy";
 import { defaultPortfolioContent } from "@/lib/cms/defaults";
 import {
   CONTENT_KEYS,
@@ -68,7 +69,7 @@ export async function getPortfolioContent(): Promise<PortfolioContent> {
     (content[doc.key] as PortfolioContent[ContentKey]) = doc.data;
   }
 
-  return normalizePortfolioContent(content);
+  return normalizePortfolioContent(refreshCopy(content));
 }
 
 /**

@@ -1,6 +1,6 @@
 import { PORTFOLIO_COVER, WARDROBE_COVER } from "@/lib/cms/covers";
 import { ordered } from "@/lib/cms/presentation";
-import type { PortfolioContent, ProjectItem } from "@/lib/cms/types";
+import type { EducationItem, ExperienceItem, PortfolioContent, ProjectItem } from "@/lib/cms/types";
 import { defaultPortfolioContent as defaults } from "@/lib/cms/defaults";
 import { journeyCopy } from "./copy";
 
@@ -58,7 +58,8 @@ export function buildSkyAbout(content: PortfolioContent) {
   const { hero, about } = content;
   const givenName =
     hero.name.trim().split(/\s+/).slice(1).join(" ") || hero.name;
-  const current = hero.currentRole || hero.title;
+  const intro =
+    "I’m a software engineer who tends to notice the workarounds people get used to. I like figuring out why they’re needed in the first place. Sometimes a small change to the code is enough. Other times, it’s a chance to experiment with AI or automation. The most satisfying part is seeing someone leave the workaround behind.";
   return {
     title:
       about.title === defaults.about.title
@@ -69,19 +70,17 @@ export function buildSkyAbout(content: PortfolioContent) {
         ? about.body
         : hero.subtitle !== defaults.hero.subtitle
           ? hero.subtitle
-          : "I’m a " +
-            current.toLowerCase() +
-            (hero.company ? " at " + hero.company : "") +
-            " in Kuala Lumpur. I build tools for comparing more than 50,000 games and searching internal knowledge bases.",
+          : intro,
   };
 }
 
 export function buildSkyProfile(content: PortfolioContent) {
   const { title: heading, body: intro } = buildSkyAbout(content);
-  const stations = [
+  const timeline: (ExperienceItem | EducationItem)[] = [
     ...content.education.slice().reverse(),
     ...content.experience.slice().reverse(),
-  ].map((item) => {
+  ];
+  const stations = timeline.map((item) => {
     const base = defaultStations.get(item.id);
     const preset = base && journeyCopy[item.id];
     return {
@@ -96,6 +95,7 @@ export function buildSkyProfile(content: PortfolioContent) {
           : item.organization,
       role: preset && base?.title === item.title ? preset.role : item.title,
       period: item.period,
+      highlights: "highlights" in item ? item.highlights : [],
       description:
         preset && base?.description === item.description
           ? preset.description

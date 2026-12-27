@@ -3,6 +3,14 @@ html:has(.sky-portfolio) {
   background: white;
   color-scheme: light;
 }
+html:has(.sky-portfolio),
+.sky-portfolio dialog .case {
+  scrollbar-width: none;
+}
+html:has(.sky-portfolio)::-webkit-scrollbar,
+.sky-portfolio dialog .case::-webkit-scrollbar {
+  display: none;
+}
 body:has(.sky-portfolio) {
   background: white;
   overflow-x: clip;
@@ -601,6 +609,7 @@ html:has(.sky-portfolio) {
   color: #ff611d;
 }
 .sky-portfolio .showcase {
+  position: relative;
   margin: clamp(74px, 7vw, 130px) 0 3vw;
   display: grid;
   grid-template-columns: 55% 36%;
@@ -826,7 +835,7 @@ html:has(.sky-portfolio) {
   margin-top: 0.4em;
 }
 .sky-portfolio #project h3,
-.sky-portfolio #project-title {
+.sky-portfolio dialog h3 {
   letter-spacing: -0.048em;
 }
 
@@ -948,6 +957,18 @@ html:has(.sky-portfolio) {
 }
 .sky-portfolio .hello strong {
   color: var(--blue);
+}
+/* Share a grid cell so the tallest choice sets the height at each width. */
+.sky-portfolio .alternatives {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+}
+.sky-portfolio .alternatives > * {
+  grid-area: 1 / 1;
+}
+.sky-portfolio .alternatives > [inert] {
+  visibility: hidden;
 }
 .sky-portfolio .library {
   min-width: 0;
@@ -1141,7 +1162,7 @@ html:has(.sky-portfolio) {
   width: 100%;
   min-height: 40px;
 }
-.sky-portfolio #entry #toolkit-title {
+.sky-portfolio #entry .toolkit-title {
   font-size: clamp(28px, 2.88vw, 50px);
   text-wrap: balance;
 }
@@ -1163,7 +1184,12 @@ html:has(.sky-portfolio) {
   vertical-align: middle;
   margin: 0.55em 0.89em 0.55em 0.44em;
   max-width: calc(100% - 1.33em);
-  filter: url(#sky-sticker);
+  background: white;
+  border-radius: 0.55em;
+  box-shadow:
+    0 0 0 0.24em white,
+    0 0.14em 0.06em 0.22em #13398235,
+    0 0.25em 0.45em 0.18em #19469324;
   rotate: -4deg;
 }
 .sky-portfolio .tech-stickers li:nth-child(3n+2) {
@@ -1207,12 +1233,18 @@ html:has(.sky-portfolio) {
   position: relative;
   width: 94%;
   margin: 1.5% 0 0 1%;
-  perspective: 1700px;
   container-type: inline-size;
+}
+.sky-portfolio .arcade,
+.sky-portfolio dialog.contributions {
+  perspective: 1700px;
+}
+.sky-portfolio .console,
+.sky-portfolio dialog.contributions {
+  aspect-ratio: 100 / 109;
 }
 .sky-portfolio .console {
   position: relative;
-  aspect-ratio: 1/1.09;
   transform: rotate(8deg) rotateY(-9deg) rotateX(7deg);
   transform-style: preserve-3d;
   transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.3, 1);
@@ -1262,6 +1294,8 @@ html:has(.sky-portfolio) {
   box-shadow: -0.22cqw 0.24cqw 0.18cqw #06177c;
 }
 .sky-portfolio .frame {
+  transform-style: preserve-3d;
+  transform: translateZ(0.16cqw);
   background: linear-gradient(
     123deg,
     #528cff 0%,
@@ -1274,7 +1308,8 @@ html:has(.sky-portfolio) {
   box-shadow:
     inset 0.32cqw 0.43cqw 0.54cqw #dfefff9c,
     inset -0.24cqw -0.6cqw 0.72cqw #001bb8,
-    inset 0.9cqw 0.94cqw 2cqw #90c6ff69;
+    inset 0.9cqw 0.94cqw 2cqw #90c6ff69,
+    var(--shell-shadow, 0 0 transparent);
 }
 .sky-portfolio .jack {
   position: absolute;
@@ -1351,14 +1386,98 @@ html:has(.sky-portfolio) {
     0 -0.65cqw 0 1cqw #8394b8,
     0 0.46cqw 0.5cqw 0.85cqw #fff;
 }
-.sky-portfolio #city {
+.sky-portfolio .screen > canvas {
   display: block;
   width: 100%;
   height: 100%;
   image-rendering: pixelated;
 }
+.sky-portfolio .screen > canvas.lcd-photo {
+  object-fit: cover;
+  object-position: 50% 35%;
+  transform-origin: 50% 35%;
+  image-rendering: auto;
+}
+.sky-portfolio .screen:has(> .lcd-photo):after {
+  background:
+    linear-gradient(121deg, #ffffff1c, transparent 36%),
+    radial-gradient(ellipse, transparent 60%, #03164330);
+  box-shadow: inset 0 0.3cqw 1.4cqw #03164330;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .sky-portfolio .arcade .lcd-photo {
+    transition: transform 350ms ease-out;
+  }
+  .sky-portfolio .arcade .screen:hover > .lcd-photo {
+    transform: scale(1.025);
+  }
+}
+.sky-portfolio .signal-hint,
+.sky-portfolio .photo-position {
+  position: absolute;
+  pointer-events: none;
+  color: #fff;
+  background: #041337b8;
+  opacity: 0;
+}
+.sky-portfolio .signal-hint {
+  inset: 9% auto auto 48%;
+  color: var(--sun);
+  font: 800 5cqw/1 monospace;
+  padding: 0.08em 0.19em;
+  text-shadow: -0.22cqw 0 #ff347e, 0.22cqw 0 cyan;
+  animation: sky-signal 0.46s steps(3);
+}
+.sky-portfolio .photo-position {
+  bottom: 5%;
+  right: 4%;
+  padding: 0.25em 0.52em;
+  font: 600 2.6cqw/1.2 monospace;
+  border-radius: 1cqw;
+  animation: sky-count 1.6s ease;
+}
+.sky-portfolio .console button:disabled {
+  pointer-events: none;
+}
+.sky-portfolio .console[aria-busy="true"] :is(.pad, .fire) {
+  cursor: wait;
+}
+.sky-portfolio .console[data-signal="loading"] .signal-hint {
+  animation: none;
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sky-portfolio .signal-hint,
+  .sky-portfolio .photo-position {
+    opacity: 1;
+  }
+}
+.sky-portfolio .console[data-signal="glitch"] .trim i {
+  background: #66faff;
+  box-shadow: 0 0 1.3cqw #0be5fc;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sky-portfolio .console[data-signal="glitch"] .frame {
+    animation: sky-stutter 2.65s steps(2);
+  }
+  @keyframes sky-stutter {
+    0%, 10%, 17%, 28%, 40%, 56%, 61%, 100% { translate: 0; }
+    12%, 33%, 38% { translate: -0.9cqw 0.2cqw; }
+    14%, 30%, 35%, 58% { translate: 0.7cqw -0.3cqw; }
+  }
+}
+@keyframes sky-signal {
+  0%, 65% { opacity: 1; }
+  30% { translate: 0.65cqw -0.4cqw; }
+  100% { opacity: 0; }
+}
+@keyframes sky-count {
+  0%, 70% { opacity: 1; }
+  100% { opacity: 0; }
+}
 .sky-portfolio .screen:after {
   content: "";
+  pointer-events: none;
   position: absolute;
   inset: 0;
   box-shadow: inset 0.5cqw 1cqw 2cqw #031d6575;
@@ -1405,6 +1524,7 @@ html:has(.sky-portfolio) {
   color: #0c34d2;
 }
 .sky-portfolio .pad {
+  transform: translateZ(1.6cqw);
   position: absolute;
   bottom: 5.8%;
   left: 8%;
@@ -1492,6 +1612,7 @@ html:has(.sky-portfolio) {
   translate: 0 0.45cqw;
 }
 .sky-portfolio .fire {
+  transform-style: preserve-3d;
   position: absolute;
   right: 7%;
   bottom: 9%;
@@ -1509,6 +1630,7 @@ html:has(.sky-portfolio) {
     0 0.27cqw 0.43cqw #668aff;
 }
 .sky-portfolio .fire button {
+  transform: translateZ(2.4cqw);
   position: relative;
   background: radial-gradient(circle at 38% 27%, #ff8939, #ff5d0a 63%, #fd3f07);
   border-radius: 50%;
@@ -1547,7 +1669,7 @@ html:has(.sky-portfolio) {
   translate: 0 0.1cqw;
   box-shadow: 0 0.3cqw 0.1cqw #10258089;
 }
-.sky-portfolio .console button:focus-visible {
+.sky-portfolio .frame button:focus-visible {
   outline: 3px solid white;
   outline-offset: 3px;
 }
@@ -1597,6 +1719,8 @@ html:has(.sky-portfolio) {
   animation-delay: -1.4s;
 }
 .sky-portfolio dialog[open] {
+  display: flex;
+  flex-direction: column;
   animation: sky-arrive 0.4s ease-out;
 }
 @media (max-width: 1000px) {
@@ -1717,9 +1841,6 @@ html:has(.sky-portfolio) {
 .sky-portfolio .jack {
   pointer-events: none;
 }
-.sky-portfolio .frame {
-  transform: translateZ(1px);
-}
 @media (min-width: 1001px) {
   .sky-portfolio #about {
     scroll-margin-top: calc(14svh - min(15vw, 268px));
@@ -1740,23 +1861,41 @@ body:has(.sky-portfolio dialog[open]) {
   color: var(--ink);
   border: none;
   border-radius: 30px;
-  padding: clamp(32px, 4vw, 64px);
+  padding: 0 0 24px;
+  overflow: hidden;
+}
+.sky-portfolio dialog form {
+  display: flex;
+  justify-content: flex-end;
+  padding: 20px;
+}
+.sky-portfolio dialog .case {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 clamp(28px, 4vw, 56px) 20px;
+  mask-image: linear-gradient(black calc(100% - 16px), transparent);
 }
 .sky-portfolio dialog::backdrop {
   background: #02279065;
   backdrop-filter: blur(6px);
 }
 .sky-portfolio dialog .round {
-  position: absolute;
-  right: 20px;
-  top: 20px;
   font-size: 30px;
   width: 40px;
   height: 40px;
 }
 .sky-portfolio dialog h3 {
   font-size: clamp(32px, 3.6vw, 54px);
-  margin-top: 0.63em;
+  margin-top: 0;
+}
+.sky-portfolio dialog h3 span {
+  display: block;
+  margin-top: 0.4em;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.03em;
+  color: var(--ink);
 }
 .sky-portfolio dialog p {
   font-size: 18px;
@@ -1963,7 +2102,7 @@ body:has(.sky-portfolio dialog[open]) {
   font-weight: 700;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .sky-portfolio .entry-copy {
+  .sky-portfolio .entry-copy:not([inert]) {
     animation: sky-entry 0.3s ease-out;
   }
   @keyframes sky-entry {

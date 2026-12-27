@@ -370,15 +370,21 @@ export function startMachine(canvas, grip, gl) {
   disc(plug, gold, 0.05, 0.36, 0, 0.61, 0);
   for (const y of [0.67, 0.74]) disc(plug, dark, 0.051, 0.024, 0, y, 0);
   ball(plug, gold, 0.052, 0.055, 0.052, 0, 0.798, 0);
+  let stageWidth = 0,
+    stageHeight = 0;
   function resize() {
     const w = stage.clientWidth,
-      h = stage.clientHeight;
+      h = stage.clientHeight,
+      ratio = Math.min(devicePixelRatio, 1.5, 1750 / w);
     if (!w || !h) return;
+    if (stageWidth === w && stageHeight === h && r.getPixelRatio() === ratio)
+      return;
+    stageWidth = w;
+    stageHeight = h;
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
-    r.setPixelRatio(Math.min(devicePixelRatio, 2, 1750 / w));
-    r.setSize(w, h, false);
-    render();
+    r.setDrawingBufferSize(w, h, ratio);
+    request();
   }
   let pitch = 0,
     yaw = 0,
@@ -391,12 +397,10 @@ export function startMachine(canvas, grip, gl) {
     ex = 0,
     ey = 0,
     expression = 0,
-    active = true,
+    active = false,
+    ready = false,
     raf = 0,
     last = 0;
-  function render() {
-    r.render(scene, camera);
-  }
   function frame(now) {
     raf = 0;
     if (!active) return;
@@ -444,7 +448,11 @@ export function startMachine(canvas, grip, gl) {
     );
     body.position.y = -0.19 + Math.sin(anim * 1.68) * 0.071;
     lead.rotation.y = Math.sin(anim * 1.45) * 0.045;
-    render();
+    r.render(scene, camera);
+    if (!ready) {
+      stage.classList.add("live");
+      ready = true;
+    }
     if (!quiet || expression > 0) request();
     expression = Math.max(0, expression - dt);
   }
@@ -452,10 +460,11 @@ export function startMachine(canvas, grip, gl) {
     if (!raf && active) raf = requestAnimationFrame(frame);
   }
   on(window, "pointermove", (e) => {
+    if (!active) return;
     if (down && down.id === e.pointerId) {
       const dx = e.clientX - down.x,
         dy = e.clientY - down.y;
-      spin = (dx / canvas.clientHeight) * 6.8;
+      spin = (dx / stageHeight) * 6.8;
       tilt = Math.max(-1.15, Math.min(1.15, -dy * 0.009));
       if (Math.abs(dx) + Math.abs(dy) > 6) down.dragged = true;
       request();
@@ -490,25 +499,25 @@ export function startMachine(canvas, grip, gl) {
     request();
   });
 
-  const visibility = new IntersectionObserver(([e]) => {
-    active = e.isIntersecting;
+  let inView = false;
+  function syncVisibility() {
+    active = inView && !gl.isContextLost();
     request();
+  }
+  const visibility = new IntersectionObserver(([e]) => {
+    inView = e.isIntersecting;
+    syncVisibility();
   });
   visibility.observe(stage);
   const size = new ResizeObserver(resize);
   size.observe(stage);
   on(canvas, "webglcontextlost", () => {
     active = false;
+    ready = false;
     stage.classList.remove("live");
   });
-  on(canvas, "webglcontextrestored", () => {
-    active = true;
-    stage.classList.add("live");
-    request();
-  });
+  on(canvas, "webglcontextrestored", syncVisibility);
   resize();
-  frame(performance.now());
-  stage.classList.add("live");
   return () => {
     active = false;
     events.abort();

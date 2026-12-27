@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import { defaultPortfolioContent } from "@/lib/cms/defaults";
+import { refreshCopy } from "@/lib/cms/refresh-copy";
+import previousProjects from "@/lib/cms/previous-project-copy.json";
 import { buildSkyProfile, buildSkyProjects } from "@/lib/sky/data";
 
 test("V3 presents the portfolio CMS and preserves the Wat2Wear cover on old records", () => {
@@ -78,4 +80,25 @@ test("IBetter summaries and detailed sections can be edited independently", () =
   assert.deepEqual(entry.sections, [["New section", "First", "Second"]]);
   invoice.details = [];
   assert.deepEqual(buildSkyProjects([invoice])[0].sections, []);
+});
+
+test("Sky preserves full contributions and keeps Meta recognition unlinked", () => {
+  const profile = buildSkyProfile(defaultPortfolioContent);
+  assert.doesNotMatch(profile.intro, /Tencent|Kuala Lumpur|50,000/);
+  for (const role of defaultPortfolioContent.experience) {
+    const station = profile.stations.find((s) => s.id === role.id);
+    assert.deepEqual(station?.highlights, role.highlights);
+  }
+  assert.equal(profile.awards.find((a) => a.title.startsWith("Meta:"))?.url, "");
+});
+
+test("CMS refresh keeps edited sections and updates unchanged seed copy", () => {
+  const content = structuredClone(defaultPortfolioContent);
+  const project = content.projects[0];
+  Object.assign(project, structuredClone(previousProjects[0]));
+  project.details![0].body = "Custom copy";
+  const updated = refreshCopy(content).projects[0];
+  assert.equal(updated.description, defaultPortfolioContent.projects[0].description);
+  assert.equal(updated.details![0].body, "Custom copy");
+  assert.deepEqual(updated.details![1], defaultPortfolioContent.projects[0].details![1]);
 });
