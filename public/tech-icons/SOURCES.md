@@ -12,6 +12,7 @@ These local assets identify tools used in the portfolio. Product names and trade
 
 ## Libraries
 
+- [Simple Icons](https://simpleicons.org/) via react-icons 5.7.0 supplies the Swift, Apple (macOS) and WebAssembly marks in presentation colours.
 - [Lobe Icons](https://github.com/lobehub/lobe-icons), @lobehub/icons-static-svg 1.107.0, provides the colour versions of Codex, Antigravity and CodeBuddy. See LOBE-LICENSE.txt.
 - [Devicon](https://github.com/devicons/devicon), @iconify-json/devicon 1.2.92, provides React Native, Oracle, WebGL, Zustand, scikit-learn and SQLite. See DEVICON-LICENSE.txt.
 - [VSCode Icons](https://github.com/vscode-icons/vscode-icons), @iconify-json/vscode-icons 1.2.107, provides the SQL file pictogram and MongoDB leaf for GridFS. See VSCODE-ICONS-LICENSE.txt.

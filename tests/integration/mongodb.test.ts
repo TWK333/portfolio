@@ -48,6 +48,18 @@ test("MongoDB persistence supports analytics, CMS, settings, sessions, and GridF
       8,
     );
 
+    const wren = seeded.projects.find((p) => p.title === "Wren")!;
+    const legacy = seeded.projects.filter((p) => p.id !== wren.id);
+    legacy[0].description = "Custom portfolio summary";
+    await (await getDatabase()).collection("content").updateOne(
+      { key: "projects" },
+      { $set: { data: legacy }, $unset: { projectSeedVersion: 1 } },
+    );
+    const upgraded = (await getPortfolioContent()).projects;
+    assert.deepEqual(upgraded, [...legacy, wren]);
+    assert.ok(await deleteContentItem("projects", wren.id));
+    assert.deepEqual((await getPortfolioContent()).projects, legacy);
+
     const invoice = seeded.projects.find((project) => project.title === "IBetter")!;
     const details = [{ heading: "Invoice editor", body: "A revised walkthrough." }];
     await updateContentItem("projects", invoice.id, { details });

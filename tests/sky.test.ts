@@ -71,8 +71,7 @@ test("V3 maps education and work into one timeline and reflects profile edits", 
 
 test("IBetter summaries and detailed sections can be edited independently", () => {
   const projects = structuredClone(defaultPortfolioContent.projects);
-  assert.deepEqual(projects.map((p) => p.label), ["PORTFOLIO", "WARDROBE", "IBETTER"]);
-  const invoice = projects[2];
+  const invoice = projects.find((p) => p.label === "IBETTER")!;
   invoice.description = "Updated summary";
   invoice.details = [{ heading: "New section", body: "First\n\nSecond" }];
   const [entry] = buildSkyProjects([invoice]);
@@ -80,6 +79,15 @@ test("IBetter summaries and detailed sections can be edited independently", () =
   assert.deepEqual(entry.sections, [["New section", "First", "Second"]]);
   invoice.details = [];
   assert.deepEqual(buildSkyProjects([invoice])[0].sections, []);
+});
+
+test("Wren follows the existing work and includes its cover and case study", () => {
+  const entries = buildSkyProjects(defaultPortfolioContent.projects);
+  assert.deepEqual(entries.map((p) => p.short), ["Portfolio OS", "Wat2Wear", "IBetter", "Wren"]);
+  const wren = entries.at(-1)!;
+  assert.equal(wren.image, "/projects/wren.webp");
+  assert.equal(wren.sections.length, 3);
+  assert.ok(wren.stack.includes("Swift"));
 });
 
 test("Sky preserves full contributions and keeps Meta recognition unlinked", () => {

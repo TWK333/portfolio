@@ -36,7 +36,11 @@ export async function getPortfolioContent(): Promise<PortfolioContent> {
 
   const db = await getDatabase();
   const docs = await db
-    .collection<{ key: ContentKey; data: PortfolioContent[ContentKey] }>("content")
+    .collection<{
+      key: ContentKey;
+      data: PortfolioContent[ContentKey];
+      projectSeedVersion?: number;
+    }>("content")
     .find({ key: { $in: CONTENT_KEYS } })
     .toArray();
 
@@ -69,7 +73,8 @@ export async function getPortfolioContent(): Promise<PortfolioContent> {
     (content[doc.key] as PortfolioContent[ContentKey]) = doc.data;
   }
 
-  return normalizePortfolioContent(refreshCopy(content));
+  const projects = docs.find((doc) => doc.key === "projects");
+  return normalizePortfolioContent(refreshCopy(content, projects?.projectSeedVersion));
 }
 
 /**
@@ -96,7 +101,13 @@ export async function replaceContent<K extends ContentKey>(
   const now = new Date();
   await db.collection("content").updateOne(
     { key },
-    { $set: { key, data, updatedAt: now }, $setOnInsert: { createdAt: now } },
+    {
+      $set: {
+        key, data, updatedAt: now,
+        ...(key === "projects" && { projectSeedVersion: 2 }),
+      },
+      $setOnInsert: { createdAt: now },
+    },
     { upsert: true },
   );
   return data;

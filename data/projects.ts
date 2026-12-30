@@ -103,4 +103,29 @@ export const projects: readonly Project[] = [
     coverB: "#ef935e",
     href: "https://github.com/TWK333/IBetter",
   },
+  {
+    id: "project-6",
+    title: "Wren",
+    label: "GRAMMAR ASSISTANT",
+    description:
+      "Wren is a Mac menu bar app that explains English grammar as you write. It checks text offline, suggests alternatives and lets you choose which edits to apply.",
+    details: [
+      {
+        heading: "A lesson with each correction",
+        body: "When a writer types “a idea”, Wren suggests “an idea” and explains why the vowel sound calls for “an”. The SwiftUI practice pad pairs corrections with examples. Harper runs locally as WebAssembly inside a WebKit view, so grammar checks work offline.",
+      },
+      {
+        heading: "Editing across Mac apps",
+        body: "A small green bird appears beside supported text fields. Wren uses AppKit and the macOS Accessibility API to show suggestions without taking focus from the editor. Before applying an edit, it checks that the field and the original text still match.",
+      },
+      {
+        heading: "From mixed drafts to English",
+        body: "Writers can mix Chinese and English in a draft and preview the paragraph in English. On supported Macs, Apple Intelligence offers four styles, from friendly to professional. Writers can copy the preview or replace the original paragraph.",
+      },
+    ],
+    stack: ["Swift", "macOS", "WebAssembly", "JavaScript"],
+    images: ["/projects/wren.webp"],
+    coverA: "#151515",
+    coverB: "#e9e9e9",
+  },
 ];

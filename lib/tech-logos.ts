@@ -7,6 +7,9 @@ function register(files: string, ...names: string[]) {
 
 register("typescript.svg", "TypeScript", "TS");
 register("javascript.svg", "JavaScript", "JS");
+register("swift.svg", "Swift");
+register("apple.svg", "macOS");
+register("webassembly.svg", "WebAssembly");
 register("go.svg", "Go (Golang)", "Go", "Golang");
 register("python.svg", "Python");
 register("java.svg", "Java");
